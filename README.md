@@ -1,2 +1,3 @@
 # Embedded Systems 2025
 This Repository includes all the source code for the UWE Embedded Systems Module 2025
+Throughout this module I have interfaced with common electronic components such as an LCD and a DC motor, My finest achievement in this module was creating a control system which alters the speed of a PWM controlled DC motor using a potentiometer alongside ADC. This also includes a feedback loop in which the PIC's CCP channel monitors the speed of the motor. Finally an LCD is used as the user interface for this project, I have created a non-blocking library for a standard 16x02 lcd which uses a Timer and ISR to send parallel data in 4-bit mode
