@@ -1,0 +1,8 @@
+
+18F45K40 Memory Summary:
+    Program space        used   F4Ch (  3916) of  8000h bytes   ( 12.0%)
+    Data space           used    6Ch (   108) of   800h bytes   (  5.3%)
+    Configuration bits   used     6h (     6) of     6h words   (100.0%)
+    EEPROM space         used     0h (     0) of   100h bytes   (  0.0%)
+    ID Location space    used     0h (     0) of    10h bytes   (  0.0%)
+

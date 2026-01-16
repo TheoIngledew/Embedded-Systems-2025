@@ -1,0 +1,2533 @@
+
+
+Microchip MPLAB XC8 Assembler V3.10 build 20250813170317 
+                                                                                               Thu Oct 23 16:00:50 2025
+
+Microchip MPLAB XC8 C Compiler v3.10 (Free license) build 20250813170317 Og1 
+     1                           	processor	18F45K40
+     2                           	fnconf	rparam,??,?,0
+     3                           	pagewidth 120
+     4                           	opt	flic
+     5                           	psect	smallconst,global,reloc=2,class=SMALLCONST,space=0,delta=1,noexec
+     6                           	psect	cinit,global,reloc=2,class=CODE,space=0,delta=1
+     7                           	psect	cstackCOMRAM,global,class=COMRAM,space=1,delta=1,lowdata,noexec
+     8                           	psect	text0,global,reloc=2,class=CODE,space=0,delta=1
+     9                           	psect	text1,global,reloc=2,class=CODE,space=0,delta=1
+    10                           	psect	text2,global,reloc=2,class=CODE,space=0,delta=1
+    11                           	psect	text3,global,reloc=2,class=CODE,space=0,delta=1
+    12                           	psect	text4,global,reloc=2,class=CODE,space=0,delta=1,group=1
+    13                           	psect	text5,global,reloc=2,class=CODE,space=0,delta=1,group=1
+    14                           	psect	intsave_regs,global,class=BIGRAM,space=1,delta=1,noexec
+    15                           	psect	rparam,global,class=COMRAM,space=1,delta=1,noexec
+    16                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=1,noexec
+    17   000000                     
+    18                           ; Generated 13/12/2024 GMT
+    19                           ; 
+    20                           ; Copyright © 2024, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    21                           ; All rights reserved.
+    22                           ; 
+    23                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    24                           ; 
+    25                           ; Redistribution and use in source and binary forms, with or without modification, are
+    26                           ; permitted provided that the following conditions are met:
+    27                           ; 
+    28                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    29                           ;        conditions and the following disclaimer.
+    30                           ; 
+    31                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    32                           ;        of conditions and the following disclaimer in the documentation and/or other
+    33                           ;        materials provided with the distribution. Publication is not required when
+    34                           ;        this file is used in an embedded application.
+    35                           ; 
+    36                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    37                           ;        software without specific prior written permission.
+    38                           ; 
+    39                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    40                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    41                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    42                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    43                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    44                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    45                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    46                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    47                           ; 
+    48                           ; 
+    49                           ; Code-generator required, PIC18F45K40 Definitions
+    50                           ; 
+    51                           ; SFR Addresses
+    52   000FE0                     bsr             equ	4064
+    53   000FE9                     fsr0            equ	4073
+    54   000FEA                     fsr0h           equ	4074
+    55   000FE9                     fsr0l           equ	4073
+    56   000FE1                     fsr1            equ	4065
+    57   000FE2                     fsr1h           equ	4066
+    58   000FE1                     fsr1l           equ	4065
+    59   000FD9                     fsr2            equ	4057
+    60   000FDA                     fsr2h           equ	4058
+    61   000FD9                     fsr2l           equ	4057
+    62   000FEF                     indf0           equ	4079
+    63   000FE7                     indf1           equ	4071
+    64   000FDF                     indf2           equ	4063
+    65   000FF2                     intcon          equ	4082
+    66   000F81                     nvmcon          equ	3969
+    67   000FF9                     pcl             equ	4089
+    68   000FFA                     pclath          equ	4090
+    69   000FFB                     pclatu          equ	4091
+    70   000FEB                     plusw0          equ	4075
+    71   000FE3                     plusw1          equ	4067
+    72   000FDB                     plusw2          equ	4059
+    73   000FED                     postdec0        equ	4077
+    74   000FE5                     postdec1        equ	4069
+    75   000FDD                     postdec2        equ	4061
+    76   000FEE                     postinc0        equ	4078
+    77   000FE6                     postinc1        equ	4070
+    78   000FDE                     postinc2        equ	4062
+    79   000FEC                     preinc0         equ	4076
+    80   000FE4                     preinc1         equ	4068
+    81   000FDC                     preinc2         equ	4060
+    82   000FF3                     prod            equ	4083
+    83   000FF4                     prodh           equ	4084
+    84   000FF3                     prodl           equ	4083
+    85   000FD8                     status          equ	4056
+    86   000FF5                     tablat          equ	4085
+    87   000FF6                     tblptr          equ	4086
+    88   000FF7                     tblptrh         equ	4087
+    89   000FF6                     tblptrl         equ	4086
+    90   000FF8                     tblptru         equ	4088
+    91   000FFD                     tosl            equ	4093
+    92   000FE8                     wreg            equ	4072
+    93   000E8D                     RX2PPS          equ	3725	;# 
+    94   000E8E                     CK2PPS          equ	3726	;# 
+    95   000E8E                     TX2PPS          equ	3726	;# 
+    96   000E8F                     SSP2CLKPPS      equ	3727	;# 
+    97   000E90                     SSP2DATPPS      equ	3728	;# 
+    98   000E91                     SSP2SSPPS       equ	3729	;# 
+    99   000E92                     SSP2BUF         equ	3730	;# 
+   100   000E93                     SSP2ADD         equ	3731	;# 
+   101   000E94                     SSP2MSK         equ	3732	;# 
+   102   000E95                     SSP2STAT        equ	3733	;# 
+   103   000E96                     SSP2CON1        equ	3734	;# 
+   104   000E97                     SSP2CON2        equ	3735	;# 
+   105   000E98                     SSP2CON3        equ	3736	;# 
+   106   000E99                     RC2REG          equ	3737	;# 
+   107   000E99                     RCREG2          equ	3737	;# 
+   108   000E9A                     TX2REG          equ	3738	;# 
+   109   000E9A                     TXREG2          equ	3738	;# 
+   110   000E9B                     SP2BRG          equ	3739	;# 
+   111   000E9B                     SP2BRGL         equ	3739	;# 
+   112   000E9B                     SPBRG2          equ	3739	;# 
+   113   000E9C                     SP2BRGH         equ	3740	;# 
+   114   000E9C                     SPBRGH2         equ	3740	;# 
+   115   000E9D                     RC2STA          equ	3741	;# 
+   116   000E9D                     RCSTA2          equ	3741	;# 
+   117   000E9E                     TX2STA          equ	3742	;# 
+   118   000E9E                     TXSTA2          equ	3742	;# 
+   119   000E9F                     BAUD2CON        equ	3743	;# 
+   120   000E9F                     BAUDCON2        equ	3743	;# 
+   121   000E9F                     BAUDCTL2        equ	3743	;# 
+   122   000EA0                     PPSLOCK         equ	3744	;# 
+   123   000EA1                     INT0PPS         equ	3745	;# 
+   124   000EA2                     INT1PPS         equ	3746	;# 
+   125   000EA3                     INT2PPS         equ	3747	;# 
+   126   000EA4                     T0CKIPPS        equ	3748	;# 
+   127   000EA5                     T1CKIPPS        equ	3749	;# 
+   128   000EA6                     T1GPPS          equ	3750	;# 
+   129   000EA7                     T3CKIPPS        equ	3751	;# 
+   130   000EA8                     T3GPPS          equ	3752	;# 
+   131   000EA9                     T5CKIPPS        equ	3753	;# 
+   132   000EAA                     T5GPPS          equ	3754	;# 
+   133   000EAB                     T2INPPS         equ	3755	;# 
+   134   000EAC                     T4INPPS         equ	3756	;# 
+   135   000EAD                     T6INPPS         equ	3757	;# 
+   136   000EAE                     ADACTPPS        equ	3758	;# 
+   137   000EAF                     CCP1PPS         equ	3759	;# 
+   138   000EB0                     CCP2PPS         equ	3760	;# 
+   139   000EB1                     CWG1PPS         equ	3761	;# 
+   140   000EB1                     CWGINPPS        equ	3761	;# 
+   141   000EB2                     MDCARLPPS       equ	3762	;# 
+   142   000EB3                     MDCARHPPS       equ	3763	;# 
+   143   000EB4                     MDSRCPPS        equ	3764	;# 
+   144   000EB5                     RX1PPS          equ	3765	;# 
+   145   000EB5                     RXPPS           equ	3765	;# 
+   146   000EB6                     CK1PPS          equ	3766	;# 
+   147   000EB6                     TX1PPS          equ	3766	;# 
+   148   000EB6                     CKPPS           equ	3766	;# 
+   149   000EB6                     TXPPS           equ	3766	;# 
+   150   000EB7                     SSP1CLKPPS      equ	3767	;# 
+   151   000EB7                     SSPCLKPPS       equ	3767	;# 
+   152   000EB8                     SSP1DATPPS      equ	3768	;# 
+   153   000EB8                     SSPDATPPS       equ	3768	;# 
+   154   000EB9                     SSP1SSPPS       equ	3769	;# 
+   155   000EB9                     SSPSSPPS        equ	3769	;# 
+   156   000EBA                     IPR0            equ	3770	;# 
+   157   000EBB                     IPR1            equ	3771	;# 
+   158   000EBC                     IPR2            equ	3772	;# 
+   159   000EBD                     IPR3            equ	3773	;# 
+   160   000EBE                     IPR4            equ	3774	;# 
+   161   000EBF                     IPR5            equ	3775	;# 
+   162   000EC0                     IPR6            equ	3776	;# 
+   163   000EC1                     IPR7            equ	3777	;# 
+   164   000EC2                     PIE0            equ	3778	;# 
+   165   000EC3                     PIE1            equ	3779	;# 
+   166   000EC4                     PIE2            equ	3780	;# 
+   167   000EC5                     PIE3            equ	3781	;# 
+   168   000EC6                     PIE4            equ	3782	;# 
+   169   000EC7                     PIE5            equ	3783	;# 
+   170   000EC8                     PIE6            equ	3784	;# 
+   171   000EC9                     PIE7            equ	3785	;# 
+   172   000ECA                     PIR0            equ	3786	;# 
+   173   000ECB                     PIR1            equ	3787	;# 
+   174   000ECC                     PIR2            equ	3788	;# 
+   175   000ECD                     PIR3            equ	3789	;# 
+   176   000ECE                     PIR4            equ	3790	;# 
+   177   000ECF                     PIR5            equ	3791	;# 
+   178   000ED0                     PIR6            equ	3792	;# 
+   179   000ED1                     PIR7            equ	3793	;# 
+   180   000ED2                     WDTCON0         equ	3794	;# 
+   181   000ED3                     WDTCON1         equ	3795	;# 
+   182   000ED4                     WDTPSL          equ	3796	;# 
+   183   000ED5                     WDTPSH          equ	3797	;# 
+   184   000ED6                     WDTTMR          equ	3798	;# 
+   185   000ED7                     CPUDOZE         equ	3799	;# 
+   186   000ED8                     OSCCON1         equ	3800	;# 
+   187   000ED9                     OSCCON2         equ	3801	;# 
+   188   000EDA                     OSCCON3         equ	3802	;# 
+   189   000EDB                     OSCSTAT         equ	3803	;# 
+   190   000EDB                     OSCSTAT1        equ	3803	;# 
+   191   000EDC                     OSCEN           equ	3804	;# 
+   192   000EDD                     OSCTUNE         equ	3805	;# 
+   193   000EDE                     OSCFRQ          equ	3806	;# 
+   194   000EDF                     VREGCON         equ	3807	;# 
+   195   000EE0                     BORCON          equ	3808	;# 
+   196   000EE1                     PMD0            equ	3809	;# 
+   197   000EE2                     PMD1            equ	3810	;# 
+   198   000EE3                     PMD2            equ	3811	;# 
+   199   000EE4                     PMD3            equ	3812	;# 
+   200   000EE5                     PMD4            equ	3813	;# 
+   201   000EE6                     PMD5            equ	3814	;# 
+   202   000EE7                     RA0PPS          equ	3815	;# 
+   203   000EE8                     RA1PPS          equ	3816	;# 
+   204   000EE9                     RA2PPS          equ	3817	;# 
+   205   000EEA                     RA3PPS          equ	3818	;# 
+   206   000EEB                     RA4PPS          equ	3819	;# 
+   207   000EEC                     RA5PPS          equ	3820	;# 
+   208   000EED                     RA6PPS          equ	3821	;# 
+   209   000EEE                     RA7PPS          equ	3822	;# 
+   210   000EEF                     RB0PPS          equ	3823	;# 
+   211   000EF0                     RB1PPS          equ	3824	;# 
+   212   000EF1                     RB2PPS          equ	3825	;# 
+   213   000EF2                     RB3PPS          equ	3826	;# 
+   214   000EF3                     RB4PPS          equ	3827	;# 
+   215   000EF4                     RB5PPS          equ	3828	;# 
+   216   000EF5                     RB6PPS          equ	3829	;# 
+   217   000EF6                     RB7PPS          equ	3830	;# 
+   218   000EF7                     RC0PPS          equ	3831	;# 
+   219   000EF8                     RC1PPS          equ	3832	;# 
+   220   000EF9                     RC2PPS          equ	3833	;# 
+   221   000EFA                     RC3PPS          equ	3834	;# 
+   222   000EFB                     RC4PPS          equ	3835	;# 
+   223   000EFC                     RC5PPS          equ	3836	;# 
+   224   000EFD                     RC6PPS          equ	3837	;# 
+   225   000EFE                     RC7PPS          equ	3838	;# 
+   226   000EFF                     RD0PPS          equ	3839	;# 
+   227   000F00                     RD1PPS          equ	3840	;# 
+   228   000F01                     RD2PPS          equ	3841	;# 
+   229   000F02                     RD3PPS          equ	3842	;# 
+   230   000F03                     RD4PPS          equ	3843	;# 
+   231   000F04                     RD5PPS          equ	3844	;# 
+   232   000F05                     RD6PPS          equ	3845	;# 
+   233   000F06                     RD7PPS          equ	3846	;# 
+   234   000F07                     RE0PPS          equ	3847	;# 
+   235   000F08                     RE1PPS          equ	3848	;# 
+   236   000F09                     RE2PPS          equ	3849	;# 
+   237   000F0A                     IOCAF           equ	3850	;# 
+   238   000F0B                     IOCAN           equ	3851	;# 
+   239   000F0C                     IOCAP           equ	3852	;# 
+   240   000F0D                     INLVLA          equ	3853	;# 
+   241   000F0E                     SLRCONA         equ	3854	;# 
+   242   000F0F                     ODCONA          equ	3855	;# 
+   243   000F10                     WPUA            equ	3856	;# 
+   244   000F11                     ANSELA          equ	3857	;# 
+   245   000F12                     IOCBF           equ	3858	;# 
+   246   000F13                     IOCBN           equ	3859	;# 
+   247   000F14                     IOCBP           equ	3860	;# 
+   248   000F15                     INLVLB          equ	3861	;# 
+   249   000F16                     SLRCONB         equ	3862	;# 
+   250   000F17                     ODCONB          equ	3863	;# 
+   251   000F18                     WPUB            equ	3864	;# 
+   252   000F19                     ANSELB          equ	3865	;# 
+   253   000F1A                     IOCCF           equ	3866	;# 
+   254   000F1B                     IOCCN           equ	3867	;# 
+   255   000F1C                     IOCCP           equ	3868	;# 
+   256   000F1D                     INLVLC          equ	3869	;# 
+   257   000F1E                     SLRCONC         equ	3870	;# 
+   258   000F1F                     ODCONC          equ	3871	;# 
+   259   000F20                     WPUC            equ	3872	;# 
+   260   000F21                     ANSELC          equ	3873	;# 
+   261   000F22                     INLVLD          equ	3874	;# 
+   262   000F23                     SLRCOND         equ	3875	;# 
+   263   000F24                     ODCOND          equ	3876	;# 
+   264   000F25                     WPUD            equ	3877	;# 
+   265   000F26                     ANSELD          equ	3878	;# 
+   266   000F27                     IOCEF           equ	3879	;# 
+   267   000F28                     IOCEN           equ	3880	;# 
+   268   000F29                     IOCEP           equ	3881	;# 
+   269   000F2A                     INLVLE          equ	3882	;# 
+   270   000F2B                     SLRCONE         equ	3883	;# 
+   271   000F2C                     ODCONE          equ	3884	;# 
+   272   000F2D                     WPUE            equ	3885	;# 
+   273   000F2E                     ANSELE          equ	3886	;# 
+   274   000F2F                     HLVDCON0        equ	3887	;# 
+   275   000F30                     HLVDCON1        equ	3888	;# 
+   276   000F31                     FVRCON          equ	3889	;# 
+   277   000F32                     ZCDCON          equ	3890	;# 
+   278   000F33                     DAC1CON0        equ	3891	;# 
+   279   000F34                     DAC1CON1        equ	3892	;# 
+   280   000F35                     CM2CON0         equ	3893	;# 
+   281   000F36                     CM2CON1         equ	3894	;# 
+   282   000F37                     CM2NCH          equ	3895	;# 
+   283   000F38                     CM2PCH          equ	3896	;# 
+   284   000F39                     CM1CON0         equ	3897	;# 
+   285   000F3A                     CM1CON1         equ	3898	;# 
+   286   000F3B                     CM1NCH          equ	3899	;# 
+   287   000F3C                     CM1PCH          equ	3900	;# 
+   288   000F3D                     CMOUT           equ	3901	;# 
+   289   000F3E                     CLKRCON         equ	3902	;# 
+   290   000F3F                     CLKRCLK         equ	3903	;# 
+   291   000F40                     CWG1CLK         equ	3904	;# 
+   292   000F40                     CWG1CLKCON      equ	3904	;# 
+   293   000F41                     CWG1ISM         equ	3905	;# 
+   294   000F42                     CWG1DBR         equ	3906	;# 
+   295   000F43                     CWG1DBF         equ	3907	;# 
+   296   000F44                     CWG1CON0        equ	3908	;# 
+   297   000F45                     CWG1CON1        equ	3909	;# 
+   298   000F46                     CWG1AS0         equ	3910	;# 
+   299   000F47                     CWG1AS1         equ	3911	;# 
+   300   000F48                     CWG1STR         equ	3912	;# 
+   301   000F49                     SCANLADR        equ	3913	;# 
+   302   000F49                     SCANLADRL       equ	3913	;# 
+   303   000F4A                     SCANLADRH       equ	3914	;# 
+   304   000F4B                     SCANLADRU       equ	3915	;# 
+   305   000F4C                     SCANHADR        equ	3916	;# 
+   306   000F4C                     SCANHADRL       equ	3916	;# 
+   307   000F4D                     SCANHADRH       equ	3917	;# 
+   308   000F4E                     SCANHADRU       equ	3918	;# 
+   309   000F4F                     SCANCON0        equ	3919	;# 
+   310   000F50                     SCANTRIG        equ	3920	;# 
+   311   000F51                     MDCON0          equ	3921	;# 
+   312   000F52                     MDCON1          equ	3922	;# 
+   313   000F53                     MDSRC           equ	3923	;# 
+   314   000F54                     MDCARL          equ	3924	;# 
+   315   000F55                     MDCARH          equ	3925	;# 
+   316   000F56                     ADACT           equ	3926	;# 
+   317   000F57                     ADCLK           equ	3927	;# 
+   318   000F58                     ADREF           equ	3928	;# 
+   319   000F59                     ADCON1          equ	3929	;# 
+   320   000F5A                     ADCON2          equ	3930	;# 
+   321   000F5B                     ADCON3          equ	3931	;# 
+   322   000F5C                     ADACQ           equ	3932	;# 
+   323   000F5D                     ADCAP           equ	3933	;# 
+   324   000F5E                     ADPRE           equ	3934	;# 
+   325   000F5F                     ADPCH           equ	3935	;# 
+   326   000F60                     ADCON0          equ	3936	;# 
+   327   000F61                     ADPREV          equ	3937	;# 
+   328   000F61                     ADPREVL         equ	3937	;# 
+   329   000F62                     ADPREVH         equ	3938	;# 
+   330   000F63                     ADRES           equ	3939	;# 
+   331   000F63                     ADRESL          equ	3939	;# 
+   332   000F64                     ADRESH          equ	3940	;# 
+   333   000F65                     ADSTAT          equ	3941	;# 
+   334   000F66                     ADRPT           equ	3942	;# 
+   335   000F67                     ADCNT           equ	3943	;# 
+   336   000F68                     ADSTPT          equ	3944	;# 
+   337   000F68                     ADSTPTL         equ	3944	;# 
+   338   000F69                     ADSTPTH         equ	3945	;# 
+   339   000F6A                     ADLTH           equ	3946	;# 
+   340   000F6A                     ADLTHL          equ	3946	;# 
+   341   000F6B                     ADLTHH          equ	3947	;# 
+   342   000F6C                     ADUTH           equ	3948	;# 
+   343   000F6C                     ADUTHL          equ	3948	;# 
+   344   000F6D                     ADUTHH          equ	3949	;# 
+   345   000F6E                     ADERR           equ	3950	;# 
+   346   000F6E                     ADERRL          equ	3950	;# 
+   347   000F6F                     ADERRH          equ	3951	;# 
+   348   000F70                     ADACC           equ	3952	;# 
+   349   000F70                     ADACCL          equ	3952	;# 
+   350   000F71                     ADACCH          equ	3953	;# 
+   351   000F72                     ADFLTR          equ	3954	;# 
+   352   000F72                     ADFLTRL         equ	3954	;# 
+   353   000F73                     ADFLTRH         equ	3955	;# 
+   354   000F74                     CRCDATA         equ	3956	;# 
+   355   000F74                     CRCDATL         equ	3956	;# 
+   356   000F75                     CRCDATH         equ	3957	;# 
+   357   000F76                     CRCACC          equ	3958	;# 
+   358   000F76                     CRCACCL         equ	3958	;# 
+   359   000F77                     CRCACCH         equ	3959	;# 
+   360   000F78                     CRCSHFT         equ	3960	;# 
+   361   000F78                     CRCSHIFTL       equ	3960	;# 
+   362   000F79                     CRCSHIFTH       equ	3961	;# 
+   363   000F7A                     CRCXOR          equ	3962	;# 
+   364   000F7A                     CRCXORL         equ	3962	;# 
+   365   000F7B                     CRCXORH         equ	3963	;# 
+   366   000F7C                     CRCCON0         equ	3964	;# 
+   367   000F7D                     CRCCON1         equ	3965	;# 
+   368   000F7E                     NVMADR          equ	3966	;# 
+   369   000F7E                     NVMADRL         equ	3966	;# 
+   370   000F80                     NVMDAT          equ	3968	;# 
+   371   000F81                     NVMCON1         equ	3969	;# 
+   372   000F82                     NVMCON2         equ	3970	;# 
+   373   000F83                     LATA            equ	3971	;# 
+   374   000F84                     LATB            equ	3972	;# 
+   375   000F85                     LATC            equ	3973	;# 
+   376   000F86                     LATD            equ	3974	;# 
+   377   000F87                     LATE            equ	3975	;# 
+   378   000F88                     TRISA           equ	3976	;# 
+   379   000F88                     DDRA            equ	3976	;# 
+   380   000F89                     TRISB           equ	3977	;# 
+   381   000F89                     DDRB            equ	3977	;# 
+   382   000F8A                     TRISC           equ	3978	;# 
+   383   000F8A                     DDRC            equ	3978	;# 
+   384   000F8B                     TRISD           equ	3979	;# 
+   385   000F8B                     DDRD            equ	3979	;# 
+   386   000F8C                     TRISE           equ	3980	;# 
+   387   000F8C                     DDRE            equ	3980	;# 
+   388   000F8D                     PORTA           equ	3981	;# 
+   389   000F8E                     PORTB           equ	3982	;# 
+   390   000F8F                     PORTC           equ	3983	;# 
+   391   000F90                     PORTD           equ	3984	;# 
+   392   000F91                     PORTE           equ	3985	;# 
+   393   000F92                     SSP1BUF         equ	3986	;# 
+   394   000F93                     SSP1ADD         equ	3987	;# 
+   395   000F94                     SSP1MSK         equ	3988	;# 
+   396   000F95                     SSP1STAT        equ	3989	;# 
+   397   000F96                     SSP1CON1        equ	3990	;# 
+   398   000F97                     SSP1CON2        equ	3991	;# 
+   399   000F98                     SSP1CON3        equ	3992	;# 
+   400   000F99                     RC1REG          equ	3993	;# 
+   401   000F99                     RCREG           equ	3993	;# 
+   402   000F99                     RCREG1          equ	3993	;# 
+   403   000F9A                     TX1REG          equ	3994	;# 
+   404   000F9A                     TXREG1          equ	3994	;# 
+   405   000F9A                     TXREG           equ	3994	;# 
+   406   000F9B                     SP1BRG          equ	3995	;# 
+   407   000F9B                     SPBRG           equ	3995	;# 
+   408   000F9B                     SP1BRGL         equ	3995	;# 
+   409   000F9B                     SPBRG1          equ	3995	;# 
+   410   000F9B                     SPBRGL          equ	3995	;# 
+   411   000F9C                     SP1BRGH         equ	3996	;# 
+   412   000F9C                     SPBRGH          equ	3996	;# 
+   413   000F9C                     SPBRGH1         equ	3996	;# 
+   414   000F9D                     RC1STA          equ	3997	;# 
+   415   000F9D                     RCSTA1          equ	3997	;# 
+   416   000F9D                     RCSTA           equ	3997	;# 
+   417   000F9E                     TX1STA          equ	3998	;# 
+   418   000F9E                     TXSTA1          equ	3998	;# 
+   419   000F9E                     TXSTA           equ	3998	;# 
+   420   000F9F                     BAUD1CON        equ	3999	;# 
+   421   000F9F                     BAUDCON1        equ	3999	;# 
+   422   000F9F                     BAUDCTL1        equ	3999	;# 
+   423   000F9F                     BAUDCON         equ	3999	;# 
+   424   000F9F                     BAUDCTL         equ	3999	;# 
+   425   000FA0                     PWM4DC          equ	4000	;# 
+   426   000FA0                     PWM4DCL         equ	4000	;# 
+   427   000FA1                     PWM4DCH         equ	4001	;# 
+   428   000FA2                     PWM4CON         equ	4002	;# 
+   429   000FA3                     PWM3DC          equ	4003	;# 
+   430   000FA3                     PWM3DCL         equ	4003	;# 
+   431   000FA4                     PWM3DCH         equ	4004	;# 
+   432   000FA5                     PWM3CON         equ	4005	;# 
+   433   000FA6                     CCPR2           equ	4006	;# 
+   434   000FA6                     CCPR2L          equ	4006	;# 
+   435   000FA7                     CCPR2H          equ	4007	;# 
+   436   000FA8                     CCP2CON         equ	4008	;# 
+   437   000FA9                     CCP2CAP         equ	4009	;# 
+   438   000FAA                     CCPR1           equ	4010	;# 
+   439   000FAA                     CCPR1L          equ	4010	;# 
+   440   000FAB                     CCPR1H          equ	4011	;# 
+   441   000FAC                     CCP1CON         equ	4012	;# 
+   442   000FAD                     CCP1CAP         equ	4013	;# 
+   443   000FAE                     CCPTMRS         equ	4014	;# 
+   444   000FAF                     T6TMR           equ	4015	;# 
+   445   000FAF                     TMR6            equ	4015	;# 
+   446   000FB0                     T6PR            equ	4016	;# 
+   447   000FB0                     PR6             equ	4016	;# 
+   448   000FB1                     T6CON           equ	4017	;# 
+   449   000FB2                     T6HLT           equ	4018	;# 
+   450   000FB3                     T6CLKCON        equ	4019	;# 
+   451   000FB3                     T6CLK           equ	4019	;# 
+   452   000FB4                     T6RST           equ	4020	;# 
+   453   000FB5                     T4TMR           equ	4021	;# 
+   454   000FB5                     TMR4            equ	4021	;# 
+   455   000FB6                     T4PR            equ	4022	;# 
+   456   000FB6                     PR4             equ	4022	;# 
+   457   000FB7                     T4CON           equ	4023	;# 
+   458   000FB8                     T4HLT           equ	4024	;# 
+   459   000FB9                     T4CLKCON        equ	4025	;# 
+   460   000FB9                     T4CLK           equ	4025	;# 
+   461   000FBA                     T4RST           equ	4026	;# 
+   462   000FBB                     T2TMR           equ	4027	;# 
+   463   000FBB                     TMR2            equ	4027	;# 
+   464   000FBC                     T2PR            equ	4028	;# 
+   465   000FBC                     PR2             equ	4028	;# 
+   466   000FBD                     T2CON           equ	4029	;# 
+   467   000FBE                     T2HLT           equ	4030	;# 
+   468   000FBF                     T2CLKCON        equ	4031	;# 
+   469   000FBF                     T2CLK           equ	4031	;# 
+   470   000FC0                     T2RST           equ	4032	;# 
+   471   000FC1                     TMR5            equ	4033	;# 
+   472   000FC1                     TMR5L           equ	4033	;# 
+   473   000FC2                     TMR5H           equ	4034	;# 
+   474   000FC3                     T5CON           equ	4035	;# 
+   475   000FC4                     T5GCON          equ	4036	;# 
+   476   000FC4                     PR5             equ	4036	;# 
+   477   000FC5                     T5GATE          equ	4037	;# 
+   478   000FC5                     TMR5GATE        equ	4037	;# 
+   479   000FC6                     T5CLK           equ	4038	;# 
+   480   000FC6                     TMR5CLK         equ	4038	;# 
+   481   000FC7                     TMR3            equ	4039	;# 
+   482   000FC7                     TMR3L           equ	4039	;# 
+   483   000FC8                     TMR3H           equ	4040	;# 
+   484   000FC9                     T3CON           equ	4041	;# 
+   485   000FCA                     T3GCON          equ	4042	;# 
+   486   000FCA                     PR3             equ	4042	;# 
+   487   000FCB                     T3GATE          equ	4043	;# 
+   488   000FCB                     TMR3GATE        equ	4043	;# 
+   489   000FCC                     T3CLK           equ	4044	;# 
+   490   000FCC                     TMR3CLK         equ	4044	;# 
+   491   000FCD                     TMR1            equ	4045	;# 
+   492   000FCD                     TMR1L           equ	4045	;# 
+   493   000FCE                     TMR1H           equ	4046	;# 
+   494   000FCF                     T1CON           equ	4047	;# 
+   495   000FD0                     T1GCON          equ	4048	;# 
+   496   000FD0                     PR1             equ	4048	;# 
+   497   000FD1                     T1GATE          equ	4049	;# 
+   498   000FD1                     TMR1GATE        equ	4049	;# 
+   499   000FD2                     T1CLK           equ	4050	;# 
+   500   000FD2                     TMR1CLK         equ	4050	;# 
+   501   000FD3                     TMR0L           equ	4051	;# 
+   502   000FD3                     TMR0            equ	4051	;# 
+   503   000FD4                     TMR0H           equ	4052	;# 
+   504   000FD4                     PR0             equ	4052	;# 
+   505   000FD5                     T0CON0          equ	4053	;# 
+   506   000FD6                     T0CON1          equ	4054	;# 
+   507   000FD7                     PCON0           equ	4055	;# 
+   508   000FD8                     STATUS          equ	4056	;# 
+   509   000FD9                     FSR2            equ	4057	;# 
+   510   000FD9                     FSR2L           equ	4057	;# 
+   511   000FDA                     FSR2H           equ	4058	;# 
+   512   000FDB                     PLUSW2          equ	4059	;# 
+   513   000FDC                     PREINC2         equ	4060	;# 
+   514   000FDD                     POSTDEC2        equ	4061	;# 
+   515   000FDE                     POSTINC2        equ	4062	;# 
+   516   000FDF                     INDF2           equ	4063	;# 
+   517   000FE0                     BSR             equ	4064	;# 
+   518   000FE1                     FSR1            equ	4065	;# 
+   519   000FE1                     FSR1L           equ	4065	;# 
+   520   000FE2                     FSR1H           equ	4066	;# 
+   521   000FE3                     PLUSW1          equ	4067	;# 
+   522   000FE4                     PREINC1         equ	4068	;# 
+   523   000FE5                     POSTDEC1        equ	4069	;# 
+   524   000FE6                     POSTINC1        equ	4070	;# 
+   525   000FE7                     INDF1           equ	4071	;# 
+   526   000FE8                     WREG            equ	4072	;# 
+   527   000FE9                     FSR0            equ	4073	;# 
+   528   000FE9                     FSR0L           equ	4073	;# 
+   529   000FEA                     FSR0H           equ	4074	;# 
+   530   000FEB                     PLUSW0          equ	4075	;# 
+   531   000FEC                     PREINC0         equ	4076	;# 
+   532   000FED                     POSTDEC0        equ	4077	;# 
+   533   000FEE                     POSTINC0        equ	4078	;# 
+   534   000FEF                     INDF0           equ	4079	;# 
+   535   000FF2                     INTCON          equ	4082	;# 
+   536   000FF3                     PROD            equ	4083	;# 
+   537   000FF3                     PRODL           equ	4083	;# 
+   538   000FF4                     PRODH           equ	4084	;# 
+   539   000FF5                     TABLAT          equ	4085	;# 
+   540   000FF6                     TBLPTR          equ	4086	;# 
+   541   000FF6                     TBLPTRL         equ	4086	;# 
+   542   000FF7                     TBLPTRH         equ	4087	;# 
+   543   000FF8                     TBLPTRU         equ	4088	;# 
+   544   000FF9                     PCLAT           equ	4089	;# 
+   545   000FF9                     PC              equ	4089	;# 
+   546   000FF9                     PCL             equ	4089	;# 
+   547   000FFA                     PCLATH          equ	4090	;# 
+   548   000FFB                     PCLATU          equ	4091	;# 
+   549   000FFC                     STKPTR          equ	4092	;# 
+   550   000FFD                     TOS             equ	4093	;# 
+   551   000FFD                     TOSL            equ	4093	;# 
+   552   000FFE                     TOSH            equ	4094	;# 
+   553   000FFF                     TOSU            equ	4095	;# 
+   554   000E8D                     RX2PPS          equ	3725	;# 
+   555   000E8E                     CK2PPS          equ	3726	;# 
+   556   000E8E                     TX2PPS          equ	3726	;# 
+   557   000E8F                     SSP2CLKPPS      equ	3727	;# 
+   558   000E90                     SSP2DATPPS      equ	3728	;# 
+   559   000E91                     SSP2SSPPS       equ	3729	;# 
+   560   000E92                     SSP2BUF         equ	3730	;# 
+   561   000E93                     SSP2ADD         equ	3731	;# 
+   562   000E94                     SSP2MSK         equ	3732	;# 
+   563   000E95                     SSP2STAT        equ	3733	;# 
+   564   000E96                     SSP2CON1        equ	3734	;# 
+   565   000E97                     SSP2CON2        equ	3735	;# 
+   566   000E98                     SSP2CON3        equ	3736	;# 
+   567   000E99                     RC2REG          equ	3737	;# 
+   568   000E99                     RCREG2          equ	3737	;# 
+   569   000E9A                     TX2REG          equ	3738	;# 
+   570   000E9A                     TXREG2          equ	3738	;# 
+   571   000E9B                     SP2BRG          equ	3739	;# 
+   572   000E9B                     SP2BRGL         equ	3739	;# 
+   573   000E9B                     SPBRG2          equ	3739	;# 
+   574   000E9C                     SP2BRGH         equ	3740	;# 
+   575   000E9C                     SPBRGH2         equ	3740	;# 
+   576   000E9D                     RC2STA          equ	3741	;# 
+   577   000E9D                     RCSTA2          equ	3741	;# 
+   578   000E9E                     TX2STA          equ	3742	;# 
+   579   000E9E                     TXSTA2          equ	3742	;# 
+   580   000E9F                     BAUD2CON        equ	3743	;# 
+   581   000E9F                     BAUDCON2        equ	3743	;# 
+   582   000E9F                     BAUDCTL2        equ	3743	;# 
+   583   000EA0                     PPSLOCK         equ	3744	;# 
+   584   000EA1                     INT0PPS         equ	3745	;# 
+   585   000EA2                     INT1PPS         equ	3746	;# 
+   586   000EA3                     INT2PPS         equ	3747	;# 
+   587   000EA4                     T0CKIPPS        equ	3748	;# 
+   588   000EA5                     T1CKIPPS        equ	3749	;# 
+   589   000EA6                     T1GPPS          equ	3750	;# 
+   590   000EA7                     T3CKIPPS        equ	3751	;# 
+   591   000EA8                     T3GPPS          equ	3752	;# 
+   592   000EA9                     T5CKIPPS        equ	3753	;# 
+   593   000EAA                     T5GPPS          equ	3754	;# 
+   594   000EAB                     T2INPPS         equ	3755	;# 
+   595   000EAC                     T4INPPS         equ	3756	;# 
+   596   000EAD                     T6INPPS         equ	3757	;# 
+   597   000EAE                     ADACTPPS        equ	3758	;# 
+   598   000EAF                     CCP1PPS         equ	3759	;# 
+   599   000EB0                     CCP2PPS         equ	3760	;# 
+   600   000EB1                     CWG1PPS         equ	3761	;# 
+   601   000EB1                     CWGINPPS        equ	3761	;# 
+   602   000EB2                     MDCARLPPS       equ	3762	;# 
+   603   000EB3                     MDCARHPPS       equ	3763	;# 
+   604   000EB4                     MDSRCPPS        equ	3764	;# 
+   605   000EB5                     RX1PPS          equ	3765	;# 
+   606   000EB5                     RXPPS           equ	3765	;# 
+   607   000EB6                     CK1PPS          equ	3766	;# 
+   608   000EB6                     TX1PPS          equ	3766	;# 
+   609   000EB6                     CKPPS           equ	3766	;# 
+   610   000EB6                     TXPPS           equ	3766	;# 
+   611   000EB7                     SSP1CLKPPS      equ	3767	;# 
+   612   000EB7                     SSPCLKPPS       equ	3767	;# 
+   613   000EB8                     SSP1DATPPS      equ	3768	;# 
+   614   000EB8                     SSPDATPPS       equ	3768	;# 
+   615   000EB9                     SSP1SSPPS       equ	3769	;# 
+   616   000EB9                     SSPSSPPS        equ	3769	;# 
+   617   000EBA                     IPR0            equ	3770	;# 
+   618   000EBB                     IPR1            equ	3771	;# 
+   619   000EBC                     IPR2            equ	3772	;# 
+   620   000EBD                     IPR3            equ	3773	;# 
+   621   000EBE                     IPR4            equ	3774	;# 
+   622   000EBF                     IPR5            equ	3775	;# 
+   623   000EC0                     IPR6            equ	3776	;# 
+   624   000EC1                     IPR7            equ	3777	;# 
+   625   000EC2                     PIE0            equ	3778	;# 
+   626   000EC3                     PIE1            equ	3779	;# 
+   627   000EC4                     PIE2            equ	3780	;# 
+   628   000EC5                     PIE3            equ	3781	;# 
+   629   000EC6                     PIE4            equ	3782	;# 
+   630   000EC7                     PIE5            equ	3783	;# 
+   631   000EC8                     PIE6            equ	3784	;# 
+   632   000EC9                     PIE7            equ	3785	;# 
+   633   000ECA                     PIR0            equ	3786	;# 
+   634   000ECB                     PIR1            equ	3787	;# 
+   635   000ECC                     PIR2            equ	3788	;# 
+   636   000ECD                     PIR3            equ	3789	;# 
+   637   000ECE                     PIR4            equ	3790	;# 
+   638   000ECF                     PIR5            equ	3791	;# 
+   639   000ED0                     PIR6            equ	3792	;# 
+   640   000ED1                     PIR7            equ	3793	;# 
+   641   000ED2                     WDTCON0         equ	3794	;# 
+   642   000ED3                     WDTCON1         equ	3795	;# 
+   643   000ED4                     WDTPSL          equ	3796	;# 
+   644   000ED5                     WDTPSH          equ	3797	;# 
+   645   000ED6                     WDTTMR          equ	3798	;# 
+   646   000ED7                     CPUDOZE         equ	3799	;# 
+   647   000ED8                     OSCCON1         equ	3800	;# 
+   648   000ED9                     OSCCON2         equ	3801	;# 
+   649   000EDA                     OSCCON3         equ	3802	;# 
+   650   000EDB                     OSCSTAT         equ	3803	;# 
+   651   000EDB                     OSCSTAT1        equ	3803	;# 
+   652   000EDC                     OSCEN           equ	3804	;# 
+   653   000EDD                     OSCTUNE         equ	3805	;# 
+   654   000EDE                     OSCFRQ          equ	3806	;# 
+   655   000EDF                     VREGCON         equ	3807	;# 
+   656   000EE0                     BORCON          equ	3808	;# 
+   657   000EE1                     PMD0            equ	3809	;# 
+   658   000EE2                     PMD1            equ	3810	;# 
+   659   000EE3                     PMD2            equ	3811	;# 
+   660   000EE4                     PMD3            equ	3812	;# 
+   661   000EE5                     PMD4            equ	3813	;# 
+   662   000EE6                     PMD5            equ	3814	;# 
+   663   000EE7                     RA0PPS          equ	3815	;# 
+   664   000EE8                     RA1PPS          equ	3816	;# 
+   665   000EE9                     RA2PPS          equ	3817	;# 
+   666   000EEA                     RA3PPS          equ	3818	;# 
+   667   000EEB                     RA4PPS          equ	3819	;# 
+   668   000EEC                     RA5PPS          equ	3820	;# 
+   669   000EED                     RA6PPS          equ	3821	;# 
+   670   000EEE                     RA7PPS          equ	3822	;# 
+   671   000EEF                     RB0PPS          equ	3823	;# 
+   672   000EF0                     RB1PPS          equ	3824	;# 
+   673   000EF1                     RB2PPS          equ	3825	;# 
+   674   000EF2                     RB3PPS          equ	3826	;# 
+   675   000EF3                     RB4PPS          equ	3827	;# 
+   676   000EF4                     RB5PPS          equ	3828	;# 
+   677   000EF5                     RB6PPS          equ	3829	;# 
+   678   000EF6                     RB7PPS          equ	3830	;# 
+   679   000EF7                     RC0PPS          equ	3831	;# 
+   680   000EF8                     RC1PPS          equ	3832	;# 
+   681   000EF9                     RC2PPS          equ	3833	;# 
+   682   000EFA                     RC3PPS          equ	3834	;# 
+   683   000EFB                     RC4PPS          equ	3835	;# 
+   684   000EFC                     RC5PPS          equ	3836	;# 
+   685   000EFD                     RC6PPS          equ	3837	;# 
+   686   000EFE                     RC7PPS          equ	3838	;# 
+   687   000EFF                     RD0PPS          equ	3839	;# 
+   688   000F00                     RD1PPS          equ	3840	;# 
+   689   000F01                     RD2PPS          equ	3841	;# 
+   690   000F02                     RD3PPS          equ	3842	;# 
+   691   000F03                     RD4PPS          equ	3843	;# 
+   692   000F04                     RD5PPS          equ	3844	;# 
+   693   000F05                     RD6PPS          equ	3845	;# 
+   694   000F06                     RD7PPS          equ	3846	;# 
+   695   000F07                     RE0PPS          equ	3847	;# 
+   696   000F08                     RE1PPS          equ	3848	;# 
+   697   000F09                     RE2PPS          equ	3849	;# 
+   698   000F0A                     IOCAF           equ	3850	;# 
+   699   000F0B                     IOCAN           equ	3851	;# 
+   700   000F0C                     IOCAP           equ	3852	;# 
+   701   000F0D                     INLVLA          equ	3853	;# 
+   702   000F0E                     SLRCONA         equ	3854	;# 
+   703   000F0F                     ODCONA          equ	3855	;# 
+   704   000F10                     WPUA            equ	3856	;# 
+   705   000F11                     ANSELA          equ	3857	;# 
+   706   000F12                     IOCBF           equ	3858	;# 
+   707   000F13                     IOCBN           equ	3859	;# 
+   708   000F14                     IOCBP           equ	3860	;# 
+   709   000F15                     INLVLB          equ	3861	;# 
+   710   000F16                     SLRCONB         equ	3862	;# 
+   711   000F17                     ODCONB          equ	3863	;# 
+   712   000F18                     WPUB            equ	3864	;# 
+   713   000F19                     ANSELB          equ	3865	;# 
+   714   000F1A                     IOCCF           equ	3866	;# 
+   715   000F1B                     IOCCN           equ	3867	;# 
+   716   000F1C                     IOCCP           equ	3868	;# 
+   717   000F1D                     INLVLC          equ	3869	;# 
+   718   000F1E                     SLRCONC         equ	3870	;# 
+   719   000F1F                     ODCONC          equ	3871	;# 
+   720   000F20                     WPUC            equ	3872	;# 
+   721   000F21                     ANSELC          equ	3873	;# 
+   722   000F22                     INLVLD          equ	3874	;# 
+   723   000F23                     SLRCOND         equ	3875	;# 
+   724   000F24                     ODCOND          equ	3876	;# 
+   725   000F25                     WPUD            equ	3877	;# 
+   726   000F26                     ANSELD          equ	3878	;# 
+   727   000F27                     IOCEF           equ	3879	;# 
+   728   000F28                     IOCEN           equ	3880	;# 
+   729   000F29                     IOCEP           equ	3881	;# 
+   730   000F2A                     INLVLE          equ	3882	;# 
+   731   000F2B                     SLRCONE         equ	3883	;# 
+   732   000F2C                     ODCONE          equ	3884	;# 
+   733   000F2D                     WPUE            equ	3885	;# 
+   734   000F2E                     ANSELE          equ	3886	;# 
+   735   000F2F                     HLVDCON0        equ	3887	;# 
+   736   000F30                     HLVDCON1        equ	3888	;# 
+   737   000F31                     FVRCON          equ	3889	;# 
+   738   000F32                     ZCDCON          equ	3890	;# 
+   739   000F33                     DAC1CON0        equ	3891	;# 
+   740   000F34                     DAC1CON1        equ	3892	;# 
+   741   000F35                     CM2CON0         equ	3893	;# 
+   742   000F36                     CM2CON1         equ	3894	;# 
+   743   000F37                     CM2NCH          equ	3895	;# 
+   744   000F38                     CM2PCH          equ	3896	;# 
+   745   000F39                     CM1CON0         equ	3897	;# 
+   746   000F3A                     CM1CON1         equ	3898	;# 
+   747   000F3B                     CM1NCH          equ	3899	;# 
+   748   000F3C                     CM1PCH          equ	3900	;# 
+   749   000F3D                     CMOUT           equ	3901	;# 
+   750   000F3E                     CLKRCON         equ	3902	;# 
+   751   000F3F                     CLKRCLK         equ	3903	;# 
+   752   000F40                     CWG1CLK         equ	3904	;# 
+   753   000F40                     CWG1CLKCON      equ	3904	;# 
+   754   000F41                     CWG1ISM         equ	3905	;# 
+   755   000F42                     CWG1DBR         equ	3906	;# 
+   756   000F43                     CWG1DBF         equ	3907	;# 
+   757   000F44                     CWG1CON0        equ	3908	;# 
+   758   000F45                     CWG1CON1        equ	3909	;# 
+   759   000F46                     CWG1AS0         equ	3910	;# 
+   760   000F47                     CWG1AS1         equ	3911	;# 
+   761   000F48                     CWG1STR         equ	3912	;# 
+   762   000F49                     SCANLADR        equ	3913	;# 
+   763   000F49                     SCANLADRL       equ	3913	;# 
+   764   000F4A                     SCANLADRH       equ	3914	;# 
+   765   000F4B                     SCANLADRU       equ	3915	;# 
+   766   000F4C                     SCANHADR        equ	3916	;# 
+   767   000F4C                     SCANHADRL       equ	3916	;# 
+   768   000F4D                     SCANHADRH       equ	3917	;# 
+   769   000F4E                     SCANHADRU       equ	3918	;# 
+   770   000F4F                     SCANCON0        equ	3919	;# 
+   771   000F50                     SCANTRIG        equ	3920	;# 
+   772   000F51                     MDCON0          equ	3921	;# 
+   773   000F52                     MDCON1          equ	3922	;# 
+   774   000F53                     MDSRC           equ	3923	;# 
+   775   000F54                     MDCARL          equ	3924	;# 
+   776   000F55                     MDCARH          equ	3925	;# 
+   777   000F56                     ADACT           equ	3926	;# 
+   778   000F57                     ADCLK           equ	3927	;# 
+   779   000F58                     ADREF           equ	3928	;# 
+   780   000F59                     ADCON1          equ	3929	;# 
+   781   000F5A                     ADCON2          equ	3930	;# 
+   782   000F5B                     ADCON3          equ	3931	;# 
+   783   000F5C                     ADACQ           equ	3932	;# 
+   784   000F5D                     ADCAP           equ	3933	;# 
+   785   000F5E                     ADPRE           equ	3934	;# 
+   786   000F5F                     ADPCH           equ	3935	;# 
+   787   000F60                     ADCON0          equ	3936	;# 
+   788   000F61                     ADPREV          equ	3937	;# 
+   789   000F61                     ADPREVL         equ	3937	;# 
+   790   000F62                     ADPREVH         equ	3938	;# 
+   791   000F63                     ADRES           equ	3939	;# 
+   792   000F63                     ADRESL          equ	3939	;# 
+   793   000F64                     ADRESH          equ	3940	;# 
+   794   000F65                     ADSTAT          equ	3941	;# 
+   795   000F66                     ADRPT           equ	3942	;# 
+   796   000F67                     ADCNT           equ	3943	;# 
+   797   000F68                     ADSTPT          equ	3944	;# 
+   798   000F68                     ADSTPTL         equ	3944	;# 
+   799   000F69                     ADSTPTH         equ	3945	;# 
+   800   000F6A                     ADLTH           equ	3946	;# 
+   801   000F6A                     ADLTHL          equ	3946	;# 
+   802   000F6B                     ADLTHH          equ	3947	;# 
+   803   000F6C                     ADUTH           equ	3948	;# 
+   804   000F6C                     ADUTHL          equ	3948	;# 
+   805   000F6D                     ADUTHH          equ	3949	;# 
+   806   000F6E                     ADERR           equ	3950	;# 
+   807   000F6E                     ADERRL          equ	3950	;# 
+   808   000F6F                     ADERRH          equ	3951	;# 
+   809   000F70                     ADACC           equ	3952	;# 
+   810   000F70                     ADACCL          equ	3952	;# 
+   811   000F71                     ADACCH          equ	3953	;# 
+   812   000F72                     ADFLTR          equ	3954	;# 
+   813   000F72                     ADFLTRL         equ	3954	;# 
+   814   000F73                     ADFLTRH         equ	3955	;# 
+   815   000F74                     CRCDATA         equ	3956	;# 
+   816   000F74                     CRCDATL         equ	3956	;# 
+   817   000F75                     CRCDATH         equ	3957	;# 
+   818   000F76                     CRCACC          equ	3958	;# 
+   819   000F76                     CRCACCL         equ	3958	;# 
+   820   000F77                     CRCACCH         equ	3959	;# 
+   821   000F78                     CRCSHFT         equ	3960	;# 
+   822   000F78                     CRCSHIFTL       equ	3960	;# 
+   823   000F79                     CRCSHIFTH       equ	3961	;# 
+   824   000F7A                     CRCXOR          equ	3962	;# 
+   825   000F7A                     CRCXORL         equ	3962	;# 
+   826   000F7B                     CRCXORH         equ	3963	;# 
+   827   000F7C                     CRCCON0         equ	3964	;# 
+   828   000F7D                     CRCCON1         equ	3965	;# 
+   829   000F7E                     NVMADR          equ	3966	;# 
+   830   000F7E                     NVMADRL         equ	3966	;# 
+   831   000F80                     NVMDAT          equ	3968	;# 
+   832   000F81                     NVMCON1         equ	3969	;# 
+   833   000F82                     NVMCON2         equ	3970	;# 
+   834   000F83                     LATA            equ	3971	;# 
+   835   000F84                     LATB            equ	3972	;# 
+   836   000F85                     LATC            equ	3973	;# 
+   837   000F86                     LATD            equ	3974	;# 
+   838   000F87                     LATE            equ	3975	;# 
+   839   000F88                     TRISA           equ	3976	;# 
+   840   000F88                     DDRA            equ	3976	;# 
+   841   000F89                     TRISB           equ	3977	;# 
+   842   000F89                     DDRB            equ	3977	;# 
+   843   000F8A                     TRISC           equ	3978	;# 
+   844   000F8A                     DDRC            equ	3978	;# 
+   845   000F8B                     TRISD           equ	3979	;# 
+   846   000F8B                     DDRD            equ	3979	;# 
+   847   000F8C                     TRISE           equ	3980	;# 
+   848   000F8C                     DDRE            equ	3980	;# 
+   849   000F8D                     PORTA           equ	3981	;# 
+   850   000F8E                     PORTB           equ	3982	;# 
+   851   000F8F                     PORTC           equ	3983	;# 
+   852   000F90                     PORTD           equ	3984	;# 
+   853   000F91                     PORTE           equ	3985	;# 
+   854   000F92                     SSP1BUF         equ	3986	;# 
+   855   000F93                     SSP1ADD         equ	3987	;# 
+   856   000F94                     SSP1MSK         equ	3988	;# 
+   857   000F95                     SSP1STAT        equ	3989	;# 
+   858   000F96                     SSP1CON1        equ	3990	;# 
+   859   000F97                     SSP1CON2        equ	3991	;# 
+   860   000F98                     SSP1CON3        equ	3992	;# 
+   861   000F99                     RC1REG          equ	3993	;# 
+   862   000F99                     RCREG           equ	3993	;# 
+   863   000F99                     RCREG1          equ	3993	;# 
+   864   000F9A                     TX1REG          equ	3994	;# 
+   865   000F9A                     TXREG1          equ	3994	;# 
+   866   000F9A                     TXREG           equ	3994	;# 
+   867   000F9B                     SP1BRG          equ	3995	;# 
+   868   000F9B                     SPBRG           equ	3995	;# 
+   869   000F9B                     SP1BRGL         equ	3995	;# 
+   870   000F9B                     SPBRG1          equ	3995	;# 
+   871   000F9B                     SPBRGL          equ	3995	;# 
+   872   000F9C                     SP1BRGH         equ	3996	;# 
+   873   000F9C                     SPBRGH          equ	3996	;# 
+   874   000F9C                     SPBRGH1         equ	3996	;# 
+   875   000F9D                     RC1STA          equ	3997	;# 
+   876   000F9D                     RCSTA1          equ	3997	;# 
+   877   000F9D                     RCSTA           equ	3997	;# 
+   878   000F9E                     TX1STA          equ	3998	;# 
+   879   000F9E                     TXSTA1          equ	3998	;# 
+   880   000F9E                     TXSTA           equ	3998	;# 
+   881   000F9F                     BAUD1CON        equ	3999	;# 
+   882   000F9F                     BAUDCON1        equ	3999	;# 
+   883   000F9F                     BAUDCTL1        equ	3999	;# 
+   884   000F9F                     BAUDCON         equ	3999	;# 
+   885   000F9F                     BAUDCTL         equ	3999	;# 
+   886   000FA0                     PWM4DC          equ	4000	;# 
+   887   000FA0                     PWM4DCL         equ	4000	;# 
+   888   000FA1                     PWM4DCH         equ	4001	;# 
+   889   000FA2                     PWM4CON         equ	4002	;# 
+   890   000FA3                     PWM3DC          equ	4003	;# 
+   891   000FA3                     PWM3DCL         equ	4003	;# 
+   892   000FA4                     PWM3DCH         equ	4004	;# 
+   893   000FA5                     PWM3CON         equ	4005	;# 
+   894   000FA6                     CCPR2           equ	4006	;# 
+   895   000FA6                     CCPR2L          equ	4006	;# 
+   896   000FA7                     CCPR2H          equ	4007	;# 
+   897   000FA8                     CCP2CON         equ	4008	;# 
+   898   000FA9                     CCP2CAP         equ	4009	;# 
+   899   000FAA                     CCPR1           equ	4010	;# 
+   900   000FAA                     CCPR1L          equ	4010	;# 
+   901   000FAB                     CCPR1H          equ	4011	;# 
+   902   000FAC                     CCP1CON         equ	4012	;# 
+   903   000FAD                     CCP1CAP         equ	4013	;# 
+   904   000FAE                     CCPTMRS         equ	4014	;# 
+   905   000FAF                     T6TMR           equ	4015	;# 
+   906   000FAF                     TMR6            equ	4015	;# 
+   907   000FB0                     T6PR            equ	4016	;# 
+   908   000FB0                     PR6             equ	4016	;# 
+   909   000FB1                     T6CON           equ	4017	;# 
+   910   000FB2                     T6HLT           equ	4018	;# 
+   911   000FB3                     T6CLKCON        equ	4019	;# 
+   912   000FB3                     T6CLK           equ	4019	;# 
+   913   000FB4                     T6RST           equ	4020	;# 
+   914   000FB5                     T4TMR           equ	4021	;# 
+   915   000FB5                     TMR4            equ	4021	;# 
+   916   000FB6                     T4PR            equ	4022	;# 
+   917   000FB6                     PR4             equ	4022	;# 
+   918   000FB7                     T4CON           equ	4023	;# 
+   919   000FB8                     T4HLT           equ	4024	;# 
+   920   000FB9                     T4CLKCON        equ	4025	;# 
+   921   000FB9                     T4CLK           equ	4025	;# 
+   922   000FBA                     T4RST           equ	4026	;# 
+   923   000FBB                     T2TMR           equ	4027	;# 
+   924   000FBB                     TMR2            equ	4027	;# 
+   925   000FBC                     T2PR            equ	4028	;# 
+   926   000FBC                     PR2             equ	4028	;# 
+   927   000FBD                     T2CON           equ	4029	;# 
+   928   000FBE                     T2HLT           equ	4030	;# 
+   929   000FBF                     T2CLKCON        equ	4031	;# 
+   930   000FBF                     T2CLK           equ	4031	;# 
+   931   000FC0                     T2RST           equ	4032	;# 
+   932   000FC1                     TMR5            equ	4033	;# 
+   933   000FC1                     TMR5L           equ	4033	;# 
+   934   000FC2                     TMR5H           equ	4034	;# 
+   935   000FC3                     T5CON           equ	4035	;# 
+   936   000FC4                     T5GCON          equ	4036	;# 
+   937   000FC4                     PR5             equ	4036	;# 
+   938   000FC5                     T5GATE          equ	4037	;# 
+   939   000FC5                     TMR5GATE        equ	4037	;# 
+   940   000FC6                     T5CLK           equ	4038	;# 
+   941   000FC6                     TMR5CLK         equ	4038	;# 
+   942   000FC7                     TMR3            equ	4039	;# 
+   943   000FC7                     TMR3L           equ	4039	;# 
+   944   000FC8                     TMR3H           equ	4040	;# 
+   945   000FC9                     T3CON           equ	4041	;# 
+   946   000FCA                     T3GCON          equ	4042	;# 
+   947   000FCA                     PR3             equ	4042	;# 
+   948   000FCB                     T3GATE          equ	4043	;# 
+   949   000FCB                     TMR3GATE        equ	4043	;# 
+   950   000FCC                     T3CLK           equ	4044	;# 
+   951   000FCC                     TMR3CLK         equ	4044	;# 
+   952   000FCD                     TMR1            equ	4045	;# 
+   953   000FCD                     TMR1L           equ	4045	;# 
+   954   000FCE                     TMR1H           equ	4046	;# 
+   955   000FCF                     T1CON           equ	4047	;# 
+   956   000FD0                     T1GCON          equ	4048	;# 
+   957   000FD0                     PR1             equ	4048	;# 
+   958   000FD1                     T1GATE          equ	4049	;# 
+   959   000FD1                     TMR1GATE        equ	4049	;# 
+   960   000FD2                     T1CLK           equ	4050	;# 
+   961   000FD2                     TMR1CLK         equ	4050	;# 
+   962   000FD3                     TMR0L           equ	4051	;# 
+   963   000FD3                     TMR0            equ	4051	;# 
+   964   000FD4                     TMR0H           equ	4052	;# 
+   965   000FD4                     PR0             equ	4052	;# 
+   966   000FD5                     T0CON0          equ	4053	;# 
+   967   000FD6                     T0CON1          equ	4054	;# 
+   968   000FD7                     PCON0           equ	4055	;# 
+   969   000FD8                     STATUS          equ	4056	;# 
+   970   000FD9                     FSR2            equ	4057	;# 
+   971   000FD9                     FSR2L           equ	4057	;# 
+   972   000FDA                     FSR2H           equ	4058	;# 
+   973   000FDB                     PLUSW2          equ	4059	;# 
+   974   000FDC                     PREINC2         equ	4060	;# 
+   975   000FDD                     POSTDEC2        equ	4061	;# 
+   976   000FDE                     POSTINC2        equ	4062	;# 
+   977   000FDF                     INDF2           equ	4063	;# 
+   978   000FE0                     BSR             equ	4064	;# 
+   979   000FE1                     FSR1            equ	4065	;# 
+   980   000FE1                     FSR1L           equ	4065	;# 
+   981   000FE2                     FSR1H           equ	4066	;# 
+   982   000FE3                     PLUSW1          equ	4067	;# 
+   983   000FE4                     PREINC1         equ	4068	;# 
+   984   000FE5                     POSTDEC1        equ	4069	;# 
+   985   000FE6                     POSTINC1        equ	4070	;# 
+   986   000FE7                     INDF1           equ	4071	;# 
+   987   000FE8                     WREG            equ	4072	;# 
+   988   000FE9                     FSR0            equ	4073	;# 
+   989   000FE9                     FSR0L           equ	4073	;# 
+   990   000FEA                     FSR0H           equ	4074	;# 
+   991   000FEB                     PLUSW0          equ	4075	;# 
+   992   000FEC                     PREINC0         equ	4076	;# 
+   993   000FED                     POSTDEC0        equ	4077	;# 
+   994   000FEE                     POSTINC0        equ	4078	;# 
+   995   000FEF                     INDF0           equ	4079	;# 
+   996   000FF2                     INTCON          equ	4082	;# 
+   997   000FF3                     PROD            equ	4083	;# 
+   998   000FF3                     PRODL           equ	4083	;# 
+   999   000FF4                     PRODH           equ	4084	;# 
+  1000   000FF5                     TABLAT          equ	4085	;# 
+  1001   000FF6                     TBLPTR          equ	4086	;# 
+  1002   000FF6                     TBLPTRL         equ	4086	;# 
+  1003   000FF7                     TBLPTRH         equ	4087	;# 
+  1004   000FF8                     TBLPTRU         equ	4088	;# 
+  1005   000FF9                     PCLAT           equ	4089	;# 
+  1006   000FF9                     PC              equ	4089	;# 
+  1007   000FF9                     PCL             equ	4089	;# 
+  1008   000FFA                     PCLATH          equ	4090	;# 
+  1009   000FFB                     PCLATU          equ	4091	;# 
+  1010   000FFC                     STKPTR          equ	4092	;# 
+  1011   000FFD                     TOS             equ	4093	;# 
+  1012   000FFD                     TOSL            equ	4093	;# 
+  1013   000FFE                     TOSH            equ	4094	;# 
+  1014   000FFF                     TOSU            equ	4095	;# 
+  1015   000E8D                     RX2PPS          equ	3725	;# 
+  1016   000E8E                     CK2PPS          equ	3726	;# 
+  1017   000E8E                     TX2PPS          equ	3726	;# 
+  1018   000E8F                     SSP2CLKPPS      equ	3727	;# 
+  1019   000E90                     SSP2DATPPS      equ	3728	;# 
+  1020   000E91                     SSP2SSPPS       equ	3729	;# 
+  1021   000E92                     SSP2BUF         equ	3730	;# 
+  1022   000E93                     SSP2ADD         equ	3731	;# 
+  1023   000E94                     SSP2MSK         equ	3732	;# 
+  1024   000E95                     SSP2STAT        equ	3733	;# 
+  1025   000E96                     SSP2CON1        equ	3734	;# 
+  1026   000E97                     SSP2CON2        equ	3735	;# 
+  1027   000E98                     SSP2CON3        equ	3736	;# 
+  1028   000E99                     RC2REG          equ	3737	;# 
+  1029   000E99                     RCREG2          equ	3737	;# 
+  1030   000E9A                     TX2REG          equ	3738	;# 
+  1031   000E9A                     TXREG2          equ	3738	;# 
+  1032   000E9B                     SP2BRG          equ	3739	;# 
+  1033   000E9B                     SP2BRGL         equ	3739	;# 
+  1034   000E9B                     SPBRG2          equ	3739	;# 
+  1035   000E9C                     SP2BRGH         equ	3740	;# 
+  1036   000E9C                     SPBRGH2         equ	3740	;# 
+  1037   000E9D                     RC2STA          equ	3741	;# 
+  1038   000E9D                     RCSTA2          equ	3741	;# 
+  1039   000E9E                     TX2STA          equ	3742	;# 
+  1040   000E9E                     TXSTA2          equ	3742	;# 
+  1041   000E9F                     BAUD2CON        equ	3743	;# 
+  1042   000E9F                     BAUDCON2        equ	3743	;# 
+  1043   000E9F                     BAUDCTL2        equ	3743	;# 
+  1044   000EA0                     PPSLOCK         equ	3744	;# 
+  1045   000EA1                     INT0PPS         equ	3745	;# 
+  1046   000EA2                     INT1PPS         equ	3746	;# 
+  1047   000EA3                     INT2PPS         equ	3747	;# 
+  1048   000EA4                     T0CKIPPS        equ	3748	;# 
+  1049   000EA5                     T1CKIPPS        equ	3749	;# 
+  1050   000EA6                     T1GPPS          equ	3750	;# 
+  1051   000EA7                     T3CKIPPS        equ	3751	;# 
+  1052   000EA8                     T3GPPS          equ	3752	;# 
+  1053   000EA9                     T5CKIPPS        equ	3753	;# 
+  1054   000EAA                     T5GPPS          equ	3754	;# 
+  1055   000EAB                     T2INPPS         equ	3755	;# 
+  1056   000EAC                     T4INPPS         equ	3756	;# 
+  1057   000EAD                     T6INPPS         equ	3757	;# 
+  1058   000EAE                     ADACTPPS        equ	3758	;# 
+  1059   000EAF                     CCP1PPS         equ	3759	;# 
+  1060   000EB0                     CCP2PPS         equ	3760	;# 
+  1061   000EB1                     CWG1PPS         equ	3761	;# 
+  1062   000EB1                     CWGINPPS        equ	3761	;# 
+  1063   000EB2                     MDCARLPPS       equ	3762	;# 
+  1064   000EB3                     MDCARHPPS       equ	3763	;# 
+  1065   000EB4                     MDSRCPPS        equ	3764	;# 
+  1066   000EB5                     RX1PPS          equ	3765	;# 
+  1067   000EB5                     RXPPS           equ	3765	;# 
+  1068   000EB6                     CK1PPS          equ	3766	;# 
+  1069   000EB6                     TX1PPS          equ	3766	;# 
+  1070   000EB6                     CKPPS           equ	3766	;# 
+  1071   000EB6                     TXPPS           equ	3766	;# 
+  1072   000EB7                     SSP1CLKPPS      equ	3767	;# 
+  1073   000EB7                     SSPCLKPPS       equ	3767	;# 
+  1074   000EB8                     SSP1DATPPS      equ	3768	;# 
+  1075   000EB8                     SSPDATPPS       equ	3768	;# 
+  1076   000EB9                     SSP1SSPPS       equ	3769	;# 
+  1077   000EB9                     SSPSSPPS        equ	3769	;# 
+  1078   000EBA                     IPR0            equ	3770	;# 
+  1079   000EBB                     IPR1            equ	3771	;# 
+  1080   000EBC                     IPR2            equ	3772	;# 
+  1081   000EBD                     IPR3            equ	3773	;# 
+  1082   000EBE                     IPR4            equ	3774	;# 
+  1083   000EBF                     IPR5            equ	3775	;# 
+  1084   000EC0                     IPR6            equ	3776	;# 
+  1085   000EC1                     IPR7            equ	3777	;# 
+  1086   000EC2                     PIE0            equ	3778	;# 
+  1087   000EC3                     PIE1            equ	3779	;# 
+  1088   000EC4                     PIE2            equ	3780	;# 
+  1089   000EC5                     PIE3            equ	3781	;# 
+  1090   000EC6                     PIE4            equ	3782	;# 
+  1091   000EC7                     PIE5            equ	3783	;# 
+  1092   000EC8                     PIE6            equ	3784	;# 
+  1093   000EC9                     PIE7            equ	3785	;# 
+  1094   000ECA                     PIR0            equ	3786	;# 
+  1095   000ECB                     PIR1            equ	3787	;# 
+  1096   000ECC                     PIR2            equ	3788	;# 
+  1097   000ECD                     PIR3            equ	3789	;# 
+  1098   000ECE                     PIR4            equ	3790	;# 
+  1099   000ECF                     PIR5            equ	3791	;# 
+  1100   000ED0                     PIR6            equ	3792	;# 
+  1101   000ED1                     PIR7            equ	3793	;# 
+  1102   000ED2                     WDTCON0         equ	3794	;# 
+  1103   000ED3                     WDTCON1         equ	3795	;# 
+  1104   000ED4                     WDTPSL          equ	3796	;# 
+  1105   000ED5                     WDTPSH          equ	3797	;# 
+  1106   000ED6                     WDTTMR          equ	3798	;# 
+  1107   000ED7                     CPUDOZE         equ	3799	;# 
+  1108   000ED8                     OSCCON1         equ	3800	;# 
+  1109   000ED9                     OSCCON2         equ	3801	;# 
+  1110   000EDA                     OSCCON3         equ	3802	;# 
+  1111   000EDB                     OSCSTAT         equ	3803	;# 
+  1112   000EDB                     OSCSTAT1        equ	3803	;# 
+  1113   000EDC                     OSCEN           equ	3804	;# 
+  1114   000EDD                     OSCTUNE         equ	3805	;# 
+  1115   000EDE                     OSCFRQ          equ	3806	;# 
+  1116   000EDF                     VREGCON         equ	3807	;# 
+  1117   000EE0                     BORCON          equ	3808	;# 
+  1118   000EE1                     PMD0            equ	3809	;# 
+  1119   000EE2                     PMD1            equ	3810	;# 
+  1120   000EE3                     PMD2            equ	3811	;# 
+  1121   000EE4                     PMD3            equ	3812	;# 
+  1122   000EE5                     PMD4            equ	3813	;# 
+  1123   000EE6                     PMD5            equ	3814	;# 
+  1124   000EE7                     RA0PPS          equ	3815	;# 
+  1125   000EE8                     RA1PPS          equ	3816	;# 
+  1126   000EE9                     RA2PPS          equ	3817	;# 
+  1127   000EEA                     RA3PPS          equ	3818	;# 
+  1128   000EEB                     RA4PPS          equ	3819	;# 
+  1129   000EEC                     RA5PPS          equ	3820	;# 
+  1130   000EED                     RA6PPS          equ	3821	;# 
+  1131   000EEE                     RA7PPS          equ	3822	;# 
+  1132   000EEF                     RB0PPS          equ	3823	;# 
+  1133   000EF0                     RB1PPS          equ	3824	;# 
+  1134   000EF1                     RB2PPS          equ	3825	;# 
+  1135   000EF2                     RB3PPS          equ	3826	;# 
+  1136   000EF3                     RB4PPS          equ	3827	;# 
+  1137   000EF4                     RB5PPS          equ	3828	;# 
+  1138   000EF5                     RB6PPS          equ	3829	;# 
+  1139   000EF6                     RB7PPS          equ	3830	;# 
+  1140   000EF7                     RC0PPS          equ	3831	;# 
+  1141   000EF8                     RC1PPS          equ	3832	;# 
+  1142   000EF9                     RC2PPS          equ	3833	;# 
+  1143   000EFA                     RC3PPS          equ	3834	;# 
+  1144   000EFB                     RC4PPS          equ	3835	;# 
+  1145   000EFC                     RC5PPS          equ	3836	;# 
+  1146   000EFD                     RC6PPS          equ	3837	;# 
+  1147   000EFE                     RC7PPS          equ	3838	;# 
+  1148   000EFF                     RD0PPS          equ	3839	;# 
+  1149   000F00                     RD1PPS          equ	3840	;# 
+  1150   000F01                     RD2PPS          equ	3841	;# 
+  1151   000F02                     RD3PPS          equ	3842	;# 
+  1152   000F03                     RD4PPS          equ	3843	;# 
+  1153   000F04                     RD5PPS          equ	3844	;# 
+  1154   000F05                     RD6PPS          equ	3845	;# 
+  1155   000F06                     RD7PPS          equ	3846	;# 
+  1156   000F07                     RE0PPS          equ	3847	;# 
+  1157   000F08                     RE1PPS          equ	3848	;# 
+  1158   000F09                     RE2PPS          equ	3849	;# 
+  1159   000F0A                     IOCAF           equ	3850	;# 
+  1160   000F0B                     IOCAN           equ	3851	;# 
+  1161   000F0C                     IOCAP           equ	3852	;# 
+  1162   000F0D                     INLVLA          equ	3853	;# 
+  1163   000F0E                     SLRCONA         equ	3854	;# 
+  1164   000F0F                     ODCONA          equ	3855	;# 
+  1165   000F10                     WPUA            equ	3856	;# 
+  1166   000F11                     ANSELA          equ	3857	;# 
+  1167   000F12                     IOCBF           equ	3858	;# 
+  1168   000F13                     IOCBN           equ	3859	;# 
+  1169   000F14                     IOCBP           equ	3860	;# 
+  1170   000F15                     INLVLB          equ	3861	;# 
+  1171   000F16                     SLRCONB         equ	3862	;# 
+  1172   000F17                     ODCONB          equ	3863	;# 
+  1173   000F18                     WPUB            equ	3864	;# 
+  1174   000F19                     ANSELB          equ	3865	;# 
+  1175   000F1A                     IOCCF           equ	3866	;# 
+  1176   000F1B                     IOCCN           equ	3867	;# 
+  1177   000F1C                     IOCCP           equ	3868	;# 
+  1178   000F1D                     INLVLC          equ	3869	;# 
+  1179   000F1E                     SLRCONC         equ	3870	;# 
+  1180   000F1F                     ODCONC          equ	3871	;# 
+  1181   000F20                     WPUC            equ	3872	;# 
+  1182   000F21                     ANSELC          equ	3873	;# 
+  1183   000F22                     INLVLD          equ	3874	;# 
+  1184   000F23                     SLRCOND         equ	3875	;# 
+  1185   000F24                     ODCOND          equ	3876	;# 
+  1186   000F25                     WPUD            equ	3877	;# 
+  1187   000F26                     ANSELD          equ	3878	;# 
+  1188   000F27                     IOCEF           equ	3879	;# 
+  1189   000F28                     IOCEN           equ	3880	;# 
+  1190   000F29                     IOCEP           equ	3881	;# 
+  1191   000F2A                     INLVLE          equ	3882	;# 
+  1192   000F2B                     SLRCONE         equ	3883	;# 
+  1193   000F2C                     ODCONE          equ	3884	;# 
+  1194   000F2D                     WPUE            equ	3885	;# 
+  1195   000F2E                     ANSELE          equ	3886	;# 
+  1196   000F2F                     HLVDCON0        equ	3887	;# 
+  1197   000F30                     HLVDCON1        equ	3888	;# 
+  1198   000F31                     FVRCON          equ	3889	;# 
+  1199   000F32                     ZCDCON          equ	3890	;# 
+  1200   000F33                     DAC1CON0        equ	3891	;# 
+  1201   000F34                     DAC1CON1        equ	3892	;# 
+  1202   000F35                     CM2CON0         equ	3893	;# 
+  1203   000F36                     CM2CON1         equ	3894	;# 
+  1204   000F37                     CM2NCH          equ	3895	;# 
+  1205   000F38                     CM2PCH          equ	3896	;# 
+  1206   000F39                     CM1CON0         equ	3897	;# 
+  1207   000F3A                     CM1CON1         equ	3898	;# 
+  1208   000F3B                     CM1NCH          equ	3899	;# 
+  1209   000F3C                     CM1PCH          equ	3900	;# 
+  1210   000F3D                     CMOUT           equ	3901	;# 
+  1211   000F3E                     CLKRCON         equ	3902	;# 
+  1212   000F3F                     CLKRCLK         equ	3903	;# 
+  1213   000F40                     CWG1CLK         equ	3904	;# 
+  1214   000F40                     CWG1CLKCON      equ	3904	;# 
+  1215   000F41                     CWG1ISM         equ	3905	;# 
+  1216   000F42                     CWG1DBR         equ	3906	;# 
+  1217   000F43                     CWG1DBF         equ	3907	;# 
+  1218   000F44                     CWG1CON0        equ	3908	;# 
+  1219   000F45                     CWG1CON1        equ	3909	;# 
+  1220   000F46                     CWG1AS0         equ	3910	;# 
+  1221   000F47                     CWG1AS1         equ	3911	;# 
+  1222   000F48                     CWG1STR         equ	3912	;# 
+  1223   000F49                     SCANLADR        equ	3913	;# 
+  1224   000F49                     SCANLADRL       equ	3913	;# 
+  1225   000F4A                     SCANLADRH       equ	3914	;# 
+  1226   000F4B                     SCANLADRU       equ	3915	;# 
+  1227   000F4C                     SCANHADR        equ	3916	;# 
+  1228   000F4C                     SCANHADRL       equ	3916	;# 
+  1229   000F4D                     SCANHADRH       equ	3917	;# 
+  1230   000F4E                     SCANHADRU       equ	3918	;# 
+  1231   000F4F                     SCANCON0        equ	3919	;# 
+  1232   000F50                     SCANTRIG        equ	3920	;# 
+  1233   000F51                     MDCON0          equ	3921	;# 
+  1234   000F52                     MDCON1          equ	3922	;# 
+  1235   000F53                     MDSRC           equ	3923	;# 
+  1236   000F54                     MDCARL          equ	3924	;# 
+  1237   000F55                     MDCARH          equ	3925	;# 
+  1238   000F56                     ADACT           equ	3926	;# 
+  1239   000F57                     ADCLK           equ	3927	;# 
+  1240   000F58                     ADREF           equ	3928	;# 
+  1241   000F59                     ADCON1          equ	3929	;# 
+  1242   000F5A                     ADCON2          equ	3930	;# 
+  1243   000F5B                     ADCON3          equ	3931	;# 
+  1244   000F5C                     ADACQ           equ	3932	;# 
+  1245   000F5D                     ADCAP           equ	3933	;# 
+  1246   000F5E                     ADPRE           equ	3934	;# 
+  1247   000F5F                     ADPCH           equ	3935	;# 
+  1248   000F60                     ADCON0          equ	3936	;# 
+  1249   000F61                     ADPREV          equ	3937	;# 
+  1250   000F61                     ADPREVL         equ	3937	;# 
+  1251   000F62                     ADPREVH         equ	3938	;# 
+  1252   000F63                     ADRES           equ	3939	;# 
+  1253   000F63                     ADRESL          equ	3939	;# 
+  1254   000F64                     ADRESH          equ	3940	;# 
+  1255   000F65                     ADSTAT          equ	3941	;# 
+  1256   000F66                     ADRPT           equ	3942	;# 
+  1257   000F67                     ADCNT           equ	3943	;# 
+  1258   000F68                     ADSTPT          equ	3944	;# 
+  1259   000F68                     ADSTPTL         equ	3944	;# 
+  1260   000F69                     ADSTPTH         equ	3945	;# 
+  1261   000F6A                     ADLTH           equ	3946	;# 
+  1262   000F6A                     ADLTHL          equ	3946	;# 
+  1263   000F6B                     ADLTHH          equ	3947	;# 
+  1264   000F6C                     ADUTH           equ	3948	;# 
+  1265   000F6C                     ADUTHL          equ	3948	;# 
+  1266   000F6D                     ADUTHH          equ	3949	;# 
+  1267   000F6E                     ADERR           equ	3950	;# 
+  1268   000F6E                     ADERRL          equ	3950	;# 
+  1269   000F6F                     ADERRH          equ	3951	;# 
+  1270   000F70                     ADACC           equ	3952	;# 
+  1271   000F70                     ADACCL          equ	3952	;# 
+  1272   000F71                     ADACCH          equ	3953	;# 
+  1273   000F72                     ADFLTR          equ	3954	;# 
+  1274   000F72                     ADFLTRL         equ	3954	;# 
+  1275   000F73                     ADFLTRH         equ	3955	;# 
+  1276   000F74                     CRCDATA         equ	3956	;# 
+  1277   000F74                     CRCDATL         equ	3956	;# 
+  1278   000F75                     CRCDATH         equ	3957	;# 
+  1279   000F76                     CRCACC          equ	3958	;# 
+  1280   000F76                     CRCACCL         equ	3958	;# 
+  1281   000F77                     CRCACCH         equ	3959	;# 
+  1282   000F78                     CRCSHFT         equ	3960	;# 
+  1283   000F78                     CRCSHIFTL       equ	3960	;# 
+  1284   000F79                     CRCSHIFTH       equ	3961	;# 
+  1285   000F7A                     CRCXOR          equ	3962	;# 
+  1286   000F7A                     CRCXORL         equ	3962	;# 
+  1287   000F7B                     CRCXORH         equ	3963	;# 
+  1288   000F7C                     CRCCON0         equ	3964	;# 
+  1289   000F7D                     CRCCON1         equ	3965	;# 
+  1290   000F7E                     NVMADR          equ	3966	;# 
+  1291   000F7E                     NVMADRL         equ	3966	;# 
+  1292   000F80                     NVMDAT          equ	3968	;# 
+  1293   000F81                     NVMCON1         equ	3969	;# 
+  1294   000F82                     NVMCON2         equ	3970	;# 
+  1295   000F83                     LATA            equ	3971	;# 
+  1296   000F84                     LATB            equ	3972	;# 
+  1297   000F85                     LATC            equ	3973	;# 
+  1298   000F86                     LATD            equ	3974	;# 
+  1299   000F87                     LATE            equ	3975	;# 
+  1300   000F88                     TRISA           equ	3976	;# 
+  1301   000F88                     DDRA            equ	3976	;# 
+  1302   000F89                     TRISB           equ	3977	;# 
+  1303   000F89                     DDRB            equ	3977	;# 
+  1304   000F8A                     TRISC           equ	3978	;# 
+  1305   000F8A                     DDRC            equ	3978	;# 
+  1306   000F8B                     TRISD           equ	3979	;# 
+  1307   000F8B                     DDRD            equ	3979	;# 
+  1308   000F8C                     TRISE           equ	3980	;# 
+  1309   000F8C                     DDRE            equ	3980	;# 
+  1310   000F8D                     PORTA           equ	3981	;# 
+  1311   000F8E                     PORTB           equ	3982	;# 
+  1312   000F8F                     PORTC           equ	3983	;# 
+  1313   000F90                     PORTD           equ	3984	;# 
+  1314   000F91                     PORTE           equ	3985	;# 
+  1315   000F92                     SSP1BUF         equ	3986	;# 
+  1316   000F93                     SSP1ADD         equ	3987	;# 
+  1317   000F94                     SSP1MSK         equ	3988	;# 
+  1318   000F95                     SSP1STAT        equ	3989	;# 
+  1319   000F96                     SSP1CON1        equ	3990	;# 
+  1320   000F97                     SSP1CON2        equ	3991	;# 
+  1321   000F98                     SSP1CON3        equ	3992	;# 
+  1322   000F99                     RC1REG          equ	3993	;# 
+  1323   000F99                     RCREG           equ	3993	;# 
+  1324   000F99                     RCREG1          equ	3993	;# 
+  1325   000F9A                     TX1REG          equ	3994	;# 
+  1326   000F9A                     TXREG1          equ	3994	;# 
+  1327   000F9A                     TXREG           equ	3994	;# 
+  1328   000F9B                     SP1BRG          equ	3995	;# 
+  1329   000F9B                     SPBRG           equ	3995	;# 
+  1330   000F9B                     SP1BRGL         equ	3995	;# 
+  1331   000F9B                     SPBRG1          equ	3995	;# 
+  1332   000F9B                     SPBRGL          equ	3995	;# 
+  1333   000F9C                     SP1BRGH         equ	3996	;# 
+  1334   000F9C                     SPBRGH          equ	3996	;# 
+  1335   000F9C                     SPBRGH1         equ	3996	;# 
+  1336   000F9D                     RC1STA          equ	3997	;# 
+  1337   000F9D                     RCSTA1          equ	3997	;# 
+  1338   000F9D                     RCSTA           equ	3997	;# 
+  1339   000F9E                     TX1STA          equ	3998	;# 
+  1340   000F9E                     TXSTA1          equ	3998	;# 
+  1341   000F9E                     TXSTA           equ	3998	;# 
+  1342   000F9F                     BAUD1CON        equ	3999	;# 
+  1343   000F9F                     BAUDCON1        equ	3999	;# 
+  1344   000F9F                     BAUDCTL1        equ	3999	;# 
+  1345   000F9F                     BAUDCON         equ	3999	;# 
+  1346   000F9F                     BAUDCTL         equ	3999	;# 
+  1347   000FA0                     PWM4DC          equ	4000	;# 
+  1348   000FA0                     PWM4DCL         equ	4000	;# 
+  1349   000FA1                     PWM4DCH         equ	4001	;# 
+  1350   000FA2                     PWM4CON         equ	4002	;# 
+  1351   000FA3                     PWM3DC          equ	4003	;# 
+  1352   000FA3                     PWM3DCL         equ	4003	;# 
+  1353   000FA4                     PWM3DCH         equ	4004	;# 
+  1354   000FA5                     PWM3CON         equ	4005	;# 
+  1355   000FA6                     CCPR2           equ	4006	;# 
+  1356   000FA6                     CCPR2L          equ	4006	;# 
+  1357   000FA7                     CCPR2H          equ	4007	;# 
+  1358   000FA8                     CCP2CON         equ	4008	;# 
+  1359   000FA9                     CCP2CAP         equ	4009	;# 
+  1360   000FAA                     CCPR1           equ	4010	;# 
+  1361   000FAA                     CCPR1L          equ	4010	;# 
+  1362   000FAB                     CCPR1H          equ	4011	;# 
+  1363   000FAC                     CCP1CON         equ	4012	;# 
+  1364   000FAD                     CCP1CAP         equ	4013	;# 
+  1365   000FAE                     CCPTMRS         equ	4014	;# 
+  1366   000FAF                     T6TMR           equ	4015	;# 
+  1367   000FAF                     TMR6            equ	4015	;# 
+  1368   000FB0                     T6PR            equ	4016	;# 
+  1369   000FB0                     PR6             equ	4016	;# 
+  1370   000FB1                     T6CON           equ	4017	;# 
+  1371   000FB2                     T6HLT           equ	4018	;# 
+  1372   000FB3                     T6CLKCON        equ	4019	;# 
+  1373   000FB3                     T6CLK           equ	4019	;# 
+  1374   000FB4                     T6RST           equ	4020	;# 
+  1375   000FB5                     T4TMR           equ	4021	;# 
+  1376   000FB5                     TMR4            equ	4021	;# 
+  1377   000FB6                     T4PR            equ	4022	;# 
+  1378   000FB6                     PR4             equ	4022	;# 
+  1379   000FB7                     T4CON           equ	4023	;# 
+  1380   000FB8                     T4HLT           equ	4024	;# 
+  1381   000FB9                     T4CLKCON        equ	4025	;# 
+  1382   000FB9                     T4CLK           equ	4025	;# 
+  1383   000FBA                     T4RST           equ	4026	;# 
+  1384   000FBB                     T2TMR           equ	4027	;# 
+  1385   000FBB                     TMR2            equ	4027	;# 
+  1386   000FBC                     T2PR            equ	4028	;# 
+  1387   000FBC                     PR2             equ	4028	;# 
+  1388   000FBD                     T2CON           equ	4029	;# 
+  1389   000FBE                     T2HLT           equ	4030	;# 
+  1390   000FBF                     T2CLKCON        equ	4031	;# 
+  1391   000FBF                     T2CLK           equ	4031	;# 
+  1392   000FC0                     T2RST           equ	4032	;# 
+  1393   000FC1                     TMR5            equ	4033	;# 
+  1394   000FC1                     TMR5L           equ	4033	;# 
+  1395   000FC2                     TMR5H           equ	4034	;# 
+  1396   000FC3                     T5CON           equ	4035	;# 
+  1397   000FC4                     T5GCON          equ	4036	;# 
+  1398   000FC4                     PR5             equ	4036	;# 
+  1399   000FC5                     T5GATE          equ	4037	;# 
+  1400   000FC5                     TMR5GATE        equ	4037	;# 
+  1401   000FC6                     T5CLK           equ	4038	;# 
+  1402   000FC6                     TMR5CLK         equ	4038	;# 
+  1403   000FC7                     TMR3            equ	4039	;# 
+  1404   000FC7                     TMR3L           equ	4039	;# 
+  1405   000FC8                     TMR3H           equ	4040	;# 
+  1406   000FC9                     T3CON           equ	4041	;# 
+  1407   000FCA                     T3GCON          equ	4042	;# 
+  1408   000FCA                     PR3             equ	4042	;# 
+  1409   000FCB                     T3GATE          equ	4043	;# 
+  1410   000FCB                     TMR3GATE        equ	4043	;# 
+  1411   000FCC                     T3CLK           equ	4044	;# 
+  1412   000FCC                     TMR3CLK         equ	4044	;# 
+  1413   000FCD                     TMR1            equ	4045	;# 
+  1414   000FCD                     TMR1L           equ	4045	;# 
+  1415   000FCE                     TMR1H           equ	4046	;# 
+  1416   000FCF                     T1CON           equ	4047	;# 
+  1417   000FD0                     T1GCON          equ	4048	;# 
+  1418   000FD0                     PR1             equ	4048	;# 
+  1419   000FD1                     T1GATE          equ	4049	;# 
+  1420   000FD1                     TMR1GATE        equ	4049	;# 
+  1421   000FD2                     T1CLK           equ	4050	;# 
+  1422   000FD2                     TMR1CLK         equ	4050	;# 
+  1423   000FD3                     TMR0L           equ	4051	;# 
+  1424   000FD3                     TMR0            equ	4051	;# 
+  1425   000FD4                     TMR0H           equ	4052	;# 
+  1426   000FD4                     PR0             equ	4052	;# 
+  1427   000FD5                     T0CON0          equ	4053	;# 
+  1428   000FD6                     T0CON1          equ	4054	;# 
+  1429   000FD7                     PCON0           equ	4055	;# 
+  1430   000FD8                     STATUS          equ	4056	;# 
+  1431   000FD9                     FSR2            equ	4057	;# 
+  1432   000FD9                     FSR2L           equ	4057	;# 
+  1433   000FDA                     FSR2H           equ	4058	;# 
+  1434   000FDB                     PLUSW2          equ	4059	;# 
+  1435   000FDC                     PREINC2         equ	4060	;# 
+  1436   000FDD                     POSTDEC2        equ	4061	;# 
+  1437   000FDE                     POSTINC2        equ	4062	;# 
+  1438   000FDF                     INDF2           equ	4063	;# 
+  1439   000FE0                     BSR             equ	4064	;# 
+  1440   000FE1                     FSR1            equ	4065	;# 
+  1441   000FE1                     FSR1L           equ	4065	;# 
+  1442   000FE2                     FSR1H           equ	4066	;# 
+  1443   000FE3                     PLUSW1          equ	4067	;# 
+  1444   000FE4                     PREINC1         equ	4068	;# 
+  1445   000FE5                     POSTDEC1        equ	4069	;# 
+  1446   000FE6                     POSTINC1        equ	4070	;# 
+  1447   000FE7                     INDF1           equ	4071	;# 
+  1448   000FE8                     WREG            equ	4072	;# 
+  1449   000FE9                     FSR0            equ	4073	;# 
+  1450   000FE9                     FSR0L           equ	4073	;# 
+  1451   000FEA                     FSR0H           equ	4074	;# 
+  1452   000FEB                     PLUSW0          equ	4075	;# 
+  1453   000FEC                     PREINC0         equ	4076	;# 
+  1454   000FED                     POSTDEC0        equ	4077	;# 
+  1455   000FEE                     POSTINC0        equ	4078	;# 
+  1456   000FEF                     INDF0           equ	4079	;# 
+  1457   000FF2                     INTCON          equ	4082	;# 
+  1458   000FF3                     PROD            equ	4083	;# 
+  1459   000FF3                     PRODL           equ	4083	;# 
+  1460   000FF4                     PRODH           equ	4084	;# 
+  1461   000FF5                     TABLAT          equ	4085	;# 
+  1462   000FF6                     TBLPTR          equ	4086	;# 
+  1463   000FF6                     TBLPTRL         equ	4086	;# 
+  1464   000FF7                     TBLPTRH         equ	4087	;# 
+  1465   000FF8                     TBLPTRU         equ	4088	;# 
+  1466   000FF9                     PCLAT           equ	4089	;# 
+  1467   000FF9                     PC              equ	4089	;# 
+  1468   000FF9                     PCL             equ	4089	;# 
+  1469   000FFA                     PCLATH          equ	4090	;# 
+  1470   000FFB                     PCLATU          equ	4091	;# 
+  1471   000FFC                     STKPTR          equ	4092	;# 
+  1472   000FFD                     TOS             equ	4093	;# 
+  1473   000FFD                     TOSL            equ	4093	;# 
+  1474   000FFE                     TOSH            equ	4094	;# 
+  1475   000FFF                     TOSU            equ	4095	;# 
+  1476                           
+  1477                           	psect	smallconst
+  1478   000800                     __psmallconst:
+  1479                           	callstack 0
+  1480   000800  00                 	db	0
+  1481   000801                     _CHAR_CODES:
+  1482                           	callstack 0
+  1483   000801  3F                 	db	63
+  1484   000802  06                 	db	6
+  1485   000803  5B                 	db	91
+  1486   000804  4F                 	db	79
+  1487   000805  66                 	db	102
+  1488   000806  6D                 	db	109
+  1489   000807  7D                 	db	125
+  1490   000808  07                 	db	7
+  1491   000809  7F                 	db	127
+  1492   00080A  6F                 	db	111
+  1493   00080B                     __end_of_CHAR_CODES:
+  1494                           	callstack 0
+  1495   000F85                     _LATC           set	3973
+  1496   000F8A                     _TRISC          set	3978
+  1497   000F86                     _LATD           set	3974
+  1498   000F87                     _LATE           set	3975
+  1499   000F8C                     _TRISE          set	3980
+  1500   000F8B                     _TRISD          set	3979
+  1501   00080B  00                 	db	0	; dummy byte at the end
+  1502   000800                     __smallconst    set	__psmallconst
+  1503   000800                     __mediumconst   set	__psmallconst
+  1504   000001                     __activetblptr  equ	1
+  1505                           
+  1506                           ; #config settings
+  1507                           
+  1508                           	psect	cinit
+  1509   000A42                     __pcinit:
+  1510                           	callstack 0
+  1511   000A42                     start_initialization:
+  1512                           	callstack 0
+  1513   000A42                     __initialization:
+  1514                           	callstack 0
+  1515   000A42                     end_of_initialization:
+  1516                           	callstack 0
+  1517   000A42                     __end_of__initialization:
+  1518                           	callstack 0
+  1519   000A42  0E00               	movlw	low (__Lsmallconst shr (0+16))
+  1520   000A44  6EF8               	movwf	tblptru,c
+  1521   000A46  0E08               	movlw	high __Lsmallconst
+  1522   000A48  6EF7               	movwf	tblptrh,c
+  1523   000A4A  0100               	movlb	0
+  1524   000A4C  EF16  F005         	goto	_main	;jump to C main() function
+  1525                           
+  1526                           	psect	cstackCOMRAM
+  1527   000001                     __pcstackCOMRAM:
+  1528                           	callstack 0
+  1529   000001                     ?___awdiv:
+  1530                           	callstack 0
+  1531   000001                     ?___awmod:
+  1532                           	callstack 0
+  1533   000001                     ___awdiv@dividend:
+  1534                           	callstack 0
+  1535   000001                     ___awmod@dividend:
+  1536                           	callstack 0
+  1537   000001                     
+  1538                           ; 1 bytes @ 0x0
+  1539   000001                     	ds	2
+  1540   000003                     ___awdiv@divisor:
+  1541                           	callstack 0
+  1542   000003                     ___awmod@divisor:
+  1543                           	callstack 0
+  1544                           
+  1545                           ; 2 bytes @ 0x2
+  1546   000003                     	ds	2
+  1547   000005                     ___awdiv@counter:
+  1548                           	callstack 0
+  1549   000005                     ___awmod@counter:
+  1550                           	callstack 0
+  1551   000005                     
+  1552                           ; 1 bytes @ 0x4
+  1553   000005                     	ds	1
+  1554   000006                     ___awdiv@sign:
+  1555                           	callstack 0
+  1556   000006                     ___awmod@sign:
+  1557                           	callstack 0
+  1558                           
+  1559                           ; 1 bytes @ 0x5
+  1560   000006                     	ds	1
+  1561   000007                     ___awdiv@quotient:
+  1562                           	callstack 0
+  1563                           
+  1564                           ; 2 bytes @ 0x6
+  1565   000007                     	ds	2
+  1566   000009                     decToBcd@dec:
+  1567                           	callstack 0
+  1568                           
+  1569                           ; 2 bytes @ 0x8
+  1570   000009                     	ds	2
+  1571   00000B                     decToBcd@bcdPointer:
+  1572                           	callstack 0
+  1573                           
+  1574                           ; 1 bytes @ 0xA
+  1575   00000B                     	ds	1
+  1576   00000C                     decToBcd@leng:
+  1577                           	callstack 0
+  1578   00000C                     
+  1579                           ; 1 bytes @ 0xB
+  1580   00000C                     	ds	1
+  1581   00000D                     decToBcd@digit:
+  1582                           	callstack 0
+  1583                           
+  1584                           ; 1 bytes @ 0xC
+  1585   00000D                     	ds	1
+  1586   00000E                     display2digitNum@num:
+  1587                           	callstack 0
+  1588                           
+  1589                           ; 2 bytes @ 0xD
+  1590   00000E                     	ds	2
+  1591   000010                     display2digitNum@digits:
+  1592                           	callstack 0
+  1593   000010                     
+  1594                           ; 1 bytes @ 0xF
+  1595   000010                     	ds	2
+  1596   000012                     
+  1597                           ; 1 bytes @ 0x11
+  1598 ;;
+  1599 ;;Main: autosize = 0, tempsize = 0, incstack = 0, save=0
+  1600 ;;
+  1601 ;; *************** function _main *****************
+  1602 ;; Defined at:
+  1603 ;;		line 12 in file "Task1_3.c"
+  1604 ;; Parameters:    Size  Location     Type
+  1605 ;;		None
+  1606 ;; Auto vars:     Size  Location     Type
+  1607 ;;		None
+  1608 ;; Return value:  Size  Location     Type
+  1609 ;;                  1    wreg      void 
+  1610 ;; Registers used:
+  1611 ;;		wreg, fsr2l, fsr2h, status,2, status,0, tblptrl, tblptrh, tblptru, cstack
+  1612 ;; Tracked objects:
+  1613 ;;		On entry : 0/0
+  1614 ;;		On exit  : 0/0
+  1615 ;;		Unchanged: 0/0
+  1616 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+  1617 ;;      Params:         0       0       0       0       0       0       0       0       0
+  1618 ;;      Locals:         0       0       0       0       0       0       0       0       0
+  1619 ;;      Temps:          0       0       0       0       0       0       0       0       0
+  1620 ;;      Totals:         0       0       0       0       0       0       0       0       0
+  1621 ;;Total ram usage:        0 bytes
+  1622 ;; Hardware stack levels required when called: 3
+  1623 ;; This function calls:
+  1624 ;;		_display2digitNum
+  1625 ;;		_setupDisplay
+  1626 ;; This function is called by:
+  1627 ;;		Startup code after reset
+  1628 ;; This function uses a non-reentrant model
+  1629 ;;
+  1630                           
+  1631                           	psect	text0
+  1632   000A2C                     __ptext0:
+  1633                           	callstack 0
+  1634   000A2C                     _main:
+  1635                           	callstack 28
+  1636   000A2C                     
+  1637                           ;Task1_3.c: 14:     setupDisplay();
+  1638   000A2C  EC28  F005         	call	_setupDisplay	;wreg free
+  1639   000A30                     l1079:
+  1640                           
+  1641                           ;Task1_3.c: 18:         display2digitNum(45);
+  1642   000A30  6A0F               	clrf	(display2digitNum@num+1)^0,c
+  1643   000A32  0E2D               	movlw	45
+  1644   000A34  6E0E               	movwf	display2digitNum@num^0,c
+  1645   000A36  ECBD  F004         	call	_display2digitNum	;wreg free
+  1646   000A3A  EF18  F005         	goto	l1079
+  1647   000A3E  EFFE  F03F         	goto	start
+  1648   000A42                     __end_of_main:
+  1649                           	callstack 0
+  1650                           
+  1651 ;; *************** function _setupDisplay *****************
+  1652 ;; Defined at:
+  1653 ;;		line 9 in file "sevenSegDisp.c"
+  1654 ;; Parameters:    Size  Location     Type
+  1655 ;;		None
+  1656 ;; Auto vars:     Size  Location     Type
+  1657 ;;		None
+  1658 ;; Return value:  Size  Location     Type
+  1659 ;;                  1    wreg      void 
+  1660 ;; Registers used:
+  1661 ;;		wreg, status,2, status,0
+  1662 ;; Tracked objects:
+  1663 ;;		On entry : 0/0
+  1664 ;;		On exit  : 0/0
+  1665 ;;		Unchanged: 0/0
+  1666 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+  1667 ;;      Params:         0       0       0       0       0       0       0       0       0
+  1668 ;;      Locals:         0       0       0       0       0       0       0       0       0
+  1669 ;;      Temps:          0       0       0       0       0       0       0       0       0
+  1670 ;;      Totals:         0       0       0       0       0       0       0       0       0
+  1671 ;;Total ram usage:        0 bytes
+  1672 ;; Hardware stack levels used: 1
+  1673 ;; This function calls:
+  1674 ;;		Nothing
+  1675 ;; This function is called by:
+  1676 ;;		_main
+  1677 ;; This function uses a non-reentrant model
+  1678 ;;
+  1679                           
+  1680                           	psect	text1
+  1681   000A50                     __ptext1:
+  1682                           	callstack 0
+  1683   000A50                     _setupDisplay:
+  1684                           	callstack 30
+  1685   000A50                     
+  1686                           ;sevenSegDisp.c: 11:     TRISD &= ~0xFF;
+  1687   000A50  6A8B               	clrf	139,c	;volatile
+  1688   000A52                     
+  1689                           ;sevenSegDisp.c: 12:     TRISE &= ~0x03;
+  1690   000A52  0EFC               	movlw	252
+  1691   000A54  168C               	andwf	140,f,c	;volatile
+  1692   000A56  0012               	return		;funcret
+  1693   000A58                     __end_of_setupDisplay:
+  1694                           	callstack 0
+  1695                           
+  1696 ;; *************** function _display2digitNum *****************
+  1697 ;; Defined at:
+  1698 ;;		line 15 in file "sevenSegDisp.c"
+  1699 ;; Parameters:    Size  Location     Type
+  1700 ;;  num             2   13[COMRAM] int 
+  1701 ;; Auto vars:     Size  Location     Type
+  1702 ;;  digits          2   15[COMRAM] unsigned char [2]
+  1703 ;; Return value:  Size  Location     Type
+  1704 ;;                  1    wreg      unsigned char 
+  1705 ;; Registers used:
+  1706 ;;		wreg, fsr2l, fsr2h, status,2, status,0, tblptrl, tblptrh, tblptru, cstack
+  1707 ;; Tracked objects:
+  1708 ;;		On entry : 0/0
+  1709 ;;		On exit  : 0/0
+  1710 ;;		Unchanged: 0/0
+  1711 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+  1712 ;;      Params:         2       0       0       0       0       0       0       0       0
+  1713 ;;      Locals:         2       0       0       0       0       0       0       0       0
+  1714 ;;      Temps:          0       0       0       0       0       0       0       0       0
+  1715 ;;      Totals:         4       0       0       0       0       0       0       0       0
+  1716 ;;Total ram usage:        4 bytes
+  1717 ;; Hardware stack levels used: 1
+  1718 ;; Hardware stack levels required when called: 2
+  1719 ;; This function calls:
+  1720 ;;		_decToBcd
+  1721 ;; This function is called by:
+  1722 ;;		_main
+  1723 ;; This function uses a non-reentrant model
+  1724 ;;
+  1725                           
+  1726                           	psect	text2
+  1727   00097A                     __ptext2:
+  1728                           	callstack 0
+  1729   00097A                     _display2digitNum:
+  1730                           	callstack 28
+  1731   00097A                     
+  1732                           ;sevenSegDisp.c: 17:     unsigned char digits[2];;sevenSegDisp.c: 18:     if(num < 100) 
+      +                          {
+  1733   00097A  BE0F               	btfsc	(display2digitNum@num+1)^0,7,c
+  1734   00097C  EFCB  F004         	goto	u300
+  1735   000980  500F               	movf	(display2digitNum@num+1)^0,w,c
+  1736   000982  E107               	bnz	u301
+  1737   000984  0E64               	movlw	100
+  1738   000986  5C0E               	subwf	display2digitNum@num^0,w,c
+  1739   000988  B0D8               	btfsc	status,0,c
+  1740   00098A  EFC9  F004         	goto	u301
+  1741   00098E  EFCB  F004         	goto	u300
+  1742   000992                     u301:
+  1743   000992  EFE9  F004         	goto	l33
+  1744   000996                     u300:
+  1745   000996                     
+  1746                           ;sevenSegDisp.c: 20:         decToBcd(num, digits);
+  1747   000996  C00E  F009         	movff	display2digitNum@num,decToBcd@dec
+  1748   00099A  C00F  F00A         	movff	display2digitNum@num+1,decToBcd@dec+1
+  1749   00099E  0E10               	movlw	low display2digitNum@digits
+  1750   0009A0  6E0B               	movwf	decToBcd@bcdPointer^0,c
+  1751   0009A2  ECEA  F004         	call	_decToBcd	;wreg free
+  1752   0009A6                     
+  1753                           ;sevenSegDisp.c: 22:         LATE = 0x02;
+  1754   0009A6  0E02               	movlw	2
+  1755   0009A8  6E87               	movwf	135,c	;volatile
+  1756   0009AA                     
+  1757                           ;sevenSegDisp.c: 23:         LATD = CHAR_CODES[1];
+  1758   0009AA  0E02               	movlw	low (_CHAR_CODES+1)
+  1759   0009AC  6EF6               	movwf	tblptrl,c
+  1760   0009AE                     	if	0	;There is only one active tblptr byte
+  1761   0009AE                     	endif
+  1762   0009AE                     	if	0	;tblptru may be non-zero
+  1763   0009AE                     	endif
+  1764   0009AE                     	if	0	;tblptru may be non-zero
+  1765   0009AE                     	endif
+  1766   0009AE  0008               	tblrd		*
+  1767   0009B0  CFF5 FF86          	movff	tablat,3974	;volatile
+  1768   0009B4                     
+  1769                           ;sevenSegDisp.c: 24:         _delay((unsigned long)((1)*(1000000/4000.0)));
+  1770   0009B4  0E53               	movlw	83
+  1771   0009B6                     u337:
+  1772   0009B6  2EE8               	decfsz	wreg,f,c
+  1773   0009B8  D7FE               	bra	u337
+  1774   0009BA  0000               	nop	
+  1775   0009BC                     
+  1776                           ;sevenSegDisp.c: 25:         LATE = 0x01;
+  1777   0009BC  0E01               	movlw	1
+  1778   0009BE  6E87               	movwf	135,c	;volatile
+  1779   0009C0                     
+  1780                           ;sevenSegDisp.c: 26:         LATD = CHAR_CODES[5];
+  1781   0009C0  0E06               	movlw	low (_CHAR_CODES+5)
+  1782   0009C2  6EF6               	movwf	tblptrl,c
+  1783   0009C4                     	if	0	;There is only one active tblptr byte
+  1784   0009C4                     	endif
+  1785   0009C4                     	if	0	;tblptru may be non-zero
+  1786   0009C4                     	endif
+  1787   0009C4                     	if	0	;tblptru may be non-zero
+  1788   0009C4                     	endif
+  1789   0009C4  0008               	tblrd		*
+  1790   0009C6  CFF5 FF86          	movff	tablat,3974	;volatile
+  1791   0009CA                     
+  1792                           ;sevenSegDisp.c: 27:         _delay((unsigned long)((1)*(1000000/4000.0)));
+  1793   0009CA  0E53               	movlw	83
+  1794   0009CC                     u347:
+  1795   0009CC  2EE8               	decfsz	wreg,f,c
+  1796   0009CE  D7FE               	bra	u347
+  1797   0009D0  0000               	nop	
+  1798   0009D2                     l33:
+  1799   0009D2  0012               	return		;funcret
+  1800   0009D4                     __end_of_display2digitNum:
+  1801                           	callstack 0
+  1802                           
+  1803 ;; *************** function _decToBcd *****************
+  1804 ;; Defined at:
+  1805 ;;		line 36 in file "sevenSegDisp.c"
+  1806 ;; Parameters:    Size  Location     Type
+  1807 ;;  dec             2    8[COMRAM] int 
+  1808 ;;  bcdPointer      1   10[COMRAM] PTR unsigned char 
+  1809 ;;		 -> display2digitNum@digits(2), 
+  1810 ;; Auto vars:     Size  Location     Type
+  1811 ;;  digit           1   12[COMRAM] unsigned char 
+  1812 ;;  leng            1   11[COMRAM] unsigned char 
+  1813 ;; Return value:  Size  Location     Type
+  1814 ;;                  1    wreg      unsigned char 
+  1815 ;; Registers used:
+  1816 ;;		wreg, fsr2l, fsr2h, status,2, status,0, cstack
+  1817 ;; Tracked objects:
+  1818 ;;		On entry : 0/0
+  1819 ;;		On exit  : 0/0
+  1820 ;;		Unchanged: 0/0
+  1821 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+  1822 ;;      Params:         3       0       0       0       0       0       0       0       0
+  1823 ;;      Locals:         2       0       0       0       0       0       0       0       0
+  1824 ;;      Temps:          0       0       0       0       0       0       0       0       0
+  1825 ;;      Totals:         5       0       0       0       0       0       0       0       0
+  1826 ;;Total ram usage:        5 bytes
+  1827 ;; Hardware stack levels used: 1
+  1828 ;; Hardware stack levels required when called: 1
+  1829 ;; This function calls:
+  1830 ;;		___awdiv
+  1831 ;;		___awmod
+  1832 ;; This function is called by:
+  1833 ;;		_display2digitNum
+  1834 ;; This function uses a non-reentrant model
+  1835 ;;
+  1836                           
+  1837                           	psect	text3
+  1838   0009D4                     __ptext3:
+  1839                           	callstack 0
+  1840   0009D4                     _decToBcd:
+  1841                           	callstack 28
+  1842   0009D4                     
+  1843                           ;sevenSegDisp.c: 38:     unsigned char leng = 0;
+  1844   0009D4  6A0C               	clrf	decToBcd@leng^0,c
+  1845                           
+  1846                           ;sevenSegDisp.c: 39:     unsigned char digit;;sevenSegDisp.c: 41:     while(dec > 0) {
+  1847   0009D6  EF08  F005         	goto	l1055
+  1848   0009DA                     l1049:
+  1849                           
+  1850                           ;sevenSegDisp.c: 43:         digit = (unsigned char)dec % 10;
+  1851   0009DA  C009  F001         	movff	decToBcd@dec,___awmod@dividend
+  1852   0009DE  6A02               	clrf	(___awmod@dividend+1)^0,c
+  1853   0009E0  6A04               	clrf	(___awmod@divisor+1)^0,c
+  1854   0009E2  0E0A               	movlw	10
+  1855   0009E4  6E03               	movwf	___awmod@divisor^0,c
+  1856   0009E6  EC66  F004         	call	___awmod	;wreg free
+  1857   0009EA  5001               	movf	?___awmod^0,w,c
+  1858   0009EC  6E0D               	movwf	decToBcd@digit^0,c
+  1859                           
+  1860                           ;sevenSegDisp.c: 44:         digit /= 10;
+  1861   0009EE  C00D  F001         	movff	decToBcd@digit,___awdiv@dividend
+  1862   0009F2  6A02               	clrf	(___awdiv@dividend+1)^0,c
+  1863   0009F4  6A04               	clrf	(___awdiv@divisor+1)^0,c
+  1864   0009F6  0E0A               	movlw	10
+  1865   0009F8  6E03               	movwf	___awdiv@divisor^0,c
+  1866   0009FA  EC06  F004         	call	___awdiv	;wreg free
+  1867   0009FE  5001               	movf	?___awdiv^0,w,c
+  1868   000A00  6E0D               	movwf	decToBcd@digit^0,c
+  1869   000A02                     
+  1870                           ;sevenSegDisp.c: 45:         bcdPointer[leng] = digit;
+  1871   000A02  500B               	movf	decToBcd@bcdPointer^0,w,c
+  1872   000A04  240C               	addwf	decToBcd@leng^0,w,c
+  1873   000A06  6ED9               	movwf	fsr2l,c
+  1874   000A08  6ADA               	clrf	fsr2h,c
+  1875   000A0A  C00D  FFDF         	movff	decToBcd@digit,indf2
+  1876   000A0E                     
+  1877                           ;sevenSegDisp.c: 46:         leng++;
+  1878   000A0E  2A0C               	incf	decToBcd@leng^0,f,c
+  1879   000A10                     l1055:
+  1880                           
+  1881                           ;sevenSegDisp.c: 41:     while(dec > 0) {
+  1882   000A10  BE0A               	btfsc	(decToBcd@dec+1)^0,7,c
+  1883   000A12  EF15  F005         	goto	u290
+  1884   000A16  500A               	movf	(decToBcd@dec+1)^0,w,c
+  1885   000A18  E106               	bnz	u291
+  1886   000A1A  0409               	decf	decToBcd@dec^0,w,c
+  1887   000A1C  B0D8               	btfsc	status,0,c
+  1888   000A1E  EF13  F005         	goto	u291
+  1889   000A22  EF15  F005         	goto	u290
+  1890   000A26                     u291:
+  1891   000A26  EFED  F004         	goto	l1049
+  1892   000A2A                     u290:
+  1893   000A2A  0012               	return		;funcret
+  1894   000A2C                     __end_of_decToBcd:
+  1895                           	callstack 0
+  1896                           
+  1897 ;; *************** function ___awmod *****************
+  1898 ;; Defined at:
+  1899 ;;		line 7 in file "C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awmod.c"
+  1900 ;; Parameters:    Size  Location     Type
+  1901 ;;  dividend        2    0[COMRAM] int 
+  1902 ;;  divisor         2    2[COMRAM] int 
+  1903 ;; Auto vars:     Size  Location     Type
+  1904 ;;  sign            1    5[COMRAM] unsigned char 
+  1905 ;;  counter         1    4[COMRAM] unsigned char 
+  1906 ;; Return value:  Size  Location     Type
+  1907 ;;                  2    0[COMRAM] int 
+  1908 ;; Registers used:
+  1909 ;;		wreg, status,2, status,0
+  1910 ;; Tracked objects:
+  1911 ;;		On entry : 0/0
+  1912 ;;		On exit  : 0/0
+  1913 ;;		Unchanged: 0/0
+  1914 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+  1915 ;;      Params:         4       0       0       0       0       0       0       0       0
+  1916 ;;      Locals:         2       0       0       0       0       0       0       0       0
+  1917 ;;      Temps:          0       0       0       0       0       0       0       0       0
+  1918 ;;      Totals:         6       0       0       0       0       0       0       0       0
+  1919 ;;Total ram usage:        6 bytes
+  1920 ;; Hardware stack levels used: 1
+  1921 ;; This function calls:
+  1922 ;;		Nothing
+  1923 ;; This function is called by:
+  1924 ;;		_decToBcd
+  1925 ;; This function uses a non-reentrant model
+  1926 ;;
+  1927                           
+  1928                           	psect	text4
+  1929   0008CC                     __ptext4:
+  1930                           	callstack 0
+  1931   0008CC                     ___awmod:
+  1932                           	callstack 28
+  1933   0008CC  6A06               	clrf	___awmod@sign^0,c
+  1934   0008CE  BE02               	btfsc	(___awmod@dividend+1)^0,7,c
+  1935   0008D0  EF6E  F004         	goto	u230
+  1936   0008D4  EF6C  F004         	goto	u231
+  1937   0008D8                     u231:
+  1938   0008D8  EF74  F004         	goto	l1019
+  1939   0008DC                     u230:
+  1940   0008DC  6C01               	negf	___awmod@dividend^0,c
+  1941   0008DE  1E02               	comf	(___awmod@dividend+1)^0,f,c
+  1942   0008E0  B0D8               	btfsc	status,0,c
+  1943   0008E2  2A02               	incf	(___awmod@dividend+1)^0,f,c
+  1944   0008E4  0E01               	movlw	1
+  1945   0008E6  6E06               	movwf	___awmod@sign^0,c
+  1946   0008E8                     l1019:
+  1947   0008E8  BE04               	btfsc	(___awmod@divisor+1)^0,7,c
+  1948   0008EA  EF7B  F004         	goto	u240
+  1949   0008EE  EF79  F004         	goto	u241
+  1950   0008F2                     u241:
+  1951   0008F2  EF7F  F004         	goto	l1023
+  1952   0008F6                     u240:
+  1953   0008F6  6C03               	negf	___awmod@divisor^0,c
+  1954   0008F8  1E04               	comf	(___awmod@divisor+1)^0,f,c
+  1955   0008FA  B0D8               	btfsc	status,0,c
+  1956   0008FC  2A04               	incf	(___awmod@divisor+1)^0,f,c
+  1957   0008FE                     l1023:
+  1958   0008FE  5003               	movf	___awmod@divisor^0,w,c
+  1959   000900  1004               	iorwf	(___awmod@divisor+1)^0,w,c
+  1960   000902  B4D8               	btfsc	status,2,c
+  1961   000904  EF86  F004         	goto	u251
+  1962   000908  EF88  F004         	goto	u250
+  1963   00090C                     u251:
+  1964   00090C  EFAC  F004         	goto	l1039
+  1965   000910                     u250:
+  1966   000910  0E01               	movlw	1
+  1967   000912  6E05               	movwf	___awmod@counter^0,c
+  1968   000914  EF90  F004         	goto	l1029
+  1969   000918                     l1027:
+  1970   000918  90D8               	bcf	status,0,c
+  1971   00091A  3603               	rlcf	___awmod@divisor^0,f,c
+  1972   00091C  3604               	rlcf	(___awmod@divisor+1)^0,f,c
+  1973   00091E  2A05               	incf	___awmod@counter^0,f,c
+  1974   000920                     l1029:
+  1975   000920  AE04               	btfss	(___awmod@divisor+1)^0,7,c
+  1976   000922  EF95  F004         	goto	u261
+  1977   000926  EF97  F004         	goto	u260
+  1978   00092A                     u261:
+  1979   00092A  EF8C  F004         	goto	l1027
+  1980   00092E                     u260:
+  1981   00092E                     l1031:
+  1982   00092E  5003               	movf	___awmod@divisor^0,w,c
+  1983   000930  5C01               	subwf	___awmod@dividend^0,w,c
+  1984   000932  5004               	movf	(___awmod@divisor+1)^0,w,c
+  1985   000934  5802               	subwfb	(___awmod@dividend+1)^0,w,c
+  1986   000936  A0D8               	btfss	status,0,c
+  1987   000938  EFA0  F004         	goto	u271
+  1988   00093C  EFA2  F004         	goto	u270
+  1989   000940                     u271:
+  1990   000940  EFA6  F004         	goto	l1035
+  1991   000944                     u270:
+  1992   000944  5003               	movf	___awmod@divisor^0,w,c
+  1993   000946  5E01               	subwf	___awmod@dividend^0,f,c
+  1994   000948  5004               	movf	(___awmod@divisor+1)^0,w,c
+  1995   00094A  5A02               	subwfb	(___awmod@dividend+1)^0,f,c
+  1996   00094C                     l1035:
+  1997   00094C  90D8               	bcf	status,0,c
+  1998   00094E  3204               	rrcf	(___awmod@divisor+1)^0,f,c
+  1999   000950  3203               	rrcf	___awmod@divisor^0,f,c
+  2000   000952  2E05               	decfsz	___awmod@counter^0,f,c
+  2001   000954  EF97  F004         	goto	l1031
+  2002   000958                     l1039:
+  2003   000958  5006               	movf	___awmod@sign^0,w,c
+  2004   00095A  B4D8               	btfsc	status,2,c
+  2005   00095C  EFB2  F004         	goto	u281
+  2006   000960  EFB4  F004         	goto	u280
+  2007   000964                     u281:
+  2008   000964  EFB8  F004         	goto	l1043
+  2009   000968                     u280:
+  2010   000968  6C01               	negf	___awmod@dividend^0,c
+  2011   00096A  1E02               	comf	(___awmod@dividend+1)^0,f,c
+  2012   00096C  B0D8               	btfsc	status,0,c
+  2013   00096E  2A02               	incf	(___awmod@dividend+1)^0,f,c
+  2014   000970                     l1043:
+  2015   000970  C001  F001         	movff	___awmod@dividend,?___awmod
+  2016   000974  C002  F002         	movff	___awmod@dividend+1,?___awmod+1
+  2017   000978  0012               	return		;funcret
+  2018   00097A                     __end_of___awmod:
+  2019                           	callstack 0
+  2020                           
+  2021 ;; *************** function ___awdiv *****************
+  2022 ;; Defined at:
+  2023 ;;		line 7 in file "C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awdiv.c"
+  2024 ;; Parameters:    Size  Location     Type
+  2025 ;;  dividend        2    0[COMRAM] int 
+  2026 ;;  divisor         2    2[COMRAM] int 
+  2027 ;; Auto vars:     Size  Location     Type
+  2028 ;;  quotient        2    6[COMRAM] int 
+  2029 ;;  sign            1    5[COMRAM] unsigned char 
+  2030 ;;  counter         1    4[COMRAM] unsigned char 
+  2031 ;; Return value:  Size  Location     Type
+  2032 ;;                  2    0[COMRAM] int 
+  2033 ;; Registers used:
+  2034 ;;		wreg, status,2, status,0
+  2035 ;; Tracked objects:
+  2036 ;;		On entry : 0/0
+  2037 ;;		On exit  : 0/0
+  2038 ;;		Unchanged: 0/0
+  2039 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+  2040 ;;      Params:         4       0       0       0       0       0       0       0       0
+  2041 ;;      Locals:         4       0       0       0       0       0       0       0       0
+  2042 ;;      Temps:          0       0       0       0       0       0       0       0       0
+  2043 ;;      Totals:         8       0       0       0       0       0       0       0       0
+  2044 ;;Total ram usage:        8 bytes
+  2045 ;; Hardware stack levels used: 1
+  2046 ;; This function calls:
+  2047 ;;		Nothing
+  2048 ;; This function is called by:
+  2049 ;;		_decToBcd
+  2050 ;;		_lightMeterInc
+  2051 ;;		_lightMeterDot
+  2052 ;; This function uses a non-reentrant model
+  2053 ;;
+  2054                           
+  2055                           	psect	text5
+  2056   00080C                     __ptext5:
+  2057                           	callstack 0
+  2058   00080C                     ___awdiv:
+  2059                           	callstack 28
+  2060   00080C  6A06               	clrf	___awdiv@sign^0,c
+  2061   00080E  BE04               	btfsc	(___awdiv@divisor+1)^0,7,c
+  2062   000810  EF0E  F004         	goto	u170
+  2063   000814  EF0C  F004         	goto	u171
+  2064   000818                     u171:
+  2065   000818  EF14  F004         	goto	l975
+  2066   00081C                     u170:
+  2067   00081C  6C03               	negf	___awdiv@divisor^0,c
+  2068   00081E  1E04               	comf	(___awdiv@divisor+1)^0,f,c
+  2069   000820  B0D8               	btfsc	status,0,c
+  2070   000822  2A04               	incf	(___awdiv@divisor+1)^0,f,c
+  2071   000824  0E01               	movlw	1
+  2072   000826  6E06               	movwf	___awdiv@sign^0,c
+  2073   000828                     l975:
+  2074   000828  BE02               	btfsc	(___awdiv@dividend+1)^0,7,c
+  2075   00082A  EF1B  F004         	goto	u180
+  2076   00082E  EF19  F004         	goto	u181
+  2077   000832                     u181:
+  2078   000832  EF21  F004         	goto	l981
+  2079   000836                     u180:
+  2080   000836  6C01               	negf	___awdiv@dividend^0,c
+  2081   000838  1E02               	comf	(___awdiv@dividend+1)^0,f,c
+  2082   00083A  B0D8               	btfsc	status,0,c
+  2083   00083C  2A02               	incf	(___awdiv@dividend+1)^0,f,c
+  2084   00083E  0E01               	movlw	1
+  2085   000840  1A06               	xorwf	___awdiv@sign^0,f,c
+  2086   000842                     l981:
+  2087   000842  6A08               	clrf	(___awdiv@quotient+1)^0,c
+  2088   000844  0E00               	movlw	0
+  2089   000846  6E07               	movwf	___awdiv@quotient^0,c
+  2090   000848  5003               	movf	___awdiv@divisor^0,w,c
+  2091   00084A  1004               	iorwf	(___awdiv@divisor+1)^0,w,c
+  2092   00084C  B4D8               	btfsc	status,2,c
+  2093   00084E  EF2B  F004         	goto	u191
+  2094   000852  EF2D  F004         	goto	u190
+  2095   000856                     u191:
+  2096   000856  EF55  F004         	goto	l1003
+  2097   00085A                     u190:
+  2098   00085A  0E01               	movlw	1
+  2099   00085C  6E05               	movwf	___awdiv@counter^0,c
+  2100   00085E  EF35  F004         	goto	l989
+  2101   000862                     l987:
+  2102   000862  90D8               	bcf	status,0,c
+  2103   000864  3603               	rlcf	___awdiv@divisor^0,f,c
+  2104   000866  3604               	rlcf	(___awdiv@divisor+1)^0,f,c
+  2105   000868  2A05               	incf	___awdiv@counter^0,f,c
+  2106   00086A                     l989:
+  2107   00086A  AE04               	btfss	(___awdiv@divisor+1)^0,7,c
+  2108   00086C  EF3A  F004         	goto	u201
+  2109   000870  EF3C  F004         	goto	u200
+  2110   000874                     u201:
+  2111   000874  EF31  F004         	goto	l987
+  2112   000878                     u200:
+  2113   000878                     l991:
+  2114   000878  90D8               	bcf	status,0,c
+  2115   00087A  3607               	rlcf	___awdiv@quotient^0,f,c
+  2116   00087C  3608               	rlcf	(___awdiv@quotient+1)^0,f,c
+  2117   00087E  5003               	movf	___awdiv@divisor^0,w,c
+  2118   000880  5C01               	subwf	___awdiv@dividend^0,w,c
+  2119   000882  5004               	movf	(___awdiv@divisor+1)^0,w,c
+  2120   000884  5802               	subwfb	(___awdiv@dividend+1)^0,w,c
+  2121   000886  A0D8               	btfss	status,0,c
+  2122   000888  EF48  F004         	goto	u211
+  2123   00088C  EF4A  F004         	goto	u210
+  2124   000890                     u211:
+  2125   000890  EF4F  F004         	goto	l999
+  2126   000894                     u210:
+  2127   000894  5003               	movf	___awdiv@divisor^0,w,c
+  2128   000896  5E01               	subwf	___awdiv@dividend^0,f,c
+  2129   000898  5004               	movf	(___awdiv@divisor+1)^0,w,c
+  2130   00089A  5A02               	subwfb	(___awdiv@dividend+1)^0,f,c
+  2131   00089C  8007               	bsf	___awdiv@quotient^0,0,c
+  2132   00089E                     l999:
+  2133   00089E  90D8               	bcf	status,0,c
+  2134   0008A0  3204               	rrcf	(___awdiv@divisor+1)^0,f,c
+  2135   0008A2  3203               	rrcf	___awdiv@divisor^0,f,c
+  2136   0008A4  2E05               	decfsz	___awdiv@counter^0,f,c
+  2137   0008A6  EF3C  F004         	goto	l991
+  2138   0008AA                     l1003:
+  2139   0008AA  5006               	movf	___awdiv@sign^0,w,c
+  2140   0008AC  B4D8               	btfsc	status,2,c
+  2141   0008AE  EF5B  F004         	goto	u221
+  2142   0008B2  EF5D  F004         	goto	u220
+  2143   0008B6                     u221:
+  2144   0008B6  EF61  F004         	goto	l1007
+  2145   0008BA                     u220:
+  2146   0008BA  6C07               	negf	___awdiv@quotient^0,c
+  2147   0008BC  1E08               	comf	(___awdiv@quotient+1)^0,f,c
+  2148   0008BE  B0D8               	btfsc	status,0,c
+  2149   0008C0  2A08               	incf	(___awdiv@quotient+1)^0,f,c
+  2150   0008C2                     l1007:
+  2151   0008C2  C007  F001         	movff	___awdiv@quotient,?___awdiv
+  2152   0008C6  C008  F002         	movff	___awdiv@quotient+1,?___awdiv+1
+  2153   0008CA  0012               	return		;funcret
+  2154   0008CC                     __end_of___awdiv:
+  2155                           	callstack 0
+  2156                           
+  2157                           	psect	rparam
+  2158   000001                     ___rparam_used  equ	1
+  2159   000000                     ___param_bank   equ	0
+  2160   000000                     __Lparam        equ	__Lrparam
+  2161   000000                     __Hparam        equ	__Hrparam
+  2162                           
+  2163                           	psect	config
+  2164                           
+  2165                           ;Config register CONFIG1L @ 0x300000
+  2166                           ;	External Oscillator mode Selection bits
+  2167                           ;	FEXTOSC = ECH, EC (external clock) above 8 MHz; PFM set to high power
+  2168                           ;	Power-up default value for COSC bits
+  2169                           ;	RSTOSC = HFINTOSC_1MHZ, HFINTOSC with HFFRQ = 4 MHz and CDIV = 4:1
+  2170   300000                     	org	3145728
+  2171   300000  EF                 	db	239
+  2172                           
+  2173                           ;Config register CONFIG1H @ 0x300001
+  2174                           ;	Clock Out Enable bit
+  2175                           ;	CLKOUTEN = OFF, CLKOUT function is disabled
+  2176                           ;	Clock Switch Enable bit
+  2177                           ;	CSWEN = ON, Writing to NOSC and NDIV is allowed
+  2178                           ;	Fail-Safe Clock Monitor Enable bit
+  2179                           ;	FCMEN = ON, Fail-Safe Clock Monitor enabled
+  2180   300001                     	org	3145729
+  2181   300001  FF                 	db	255
+  2182                           
+  2183                           ;Config register CONFIG2L @ 0x300002
+  2184                           ;	Master Clear Enable bit
+  2185                           ;	MCLRE = EXTMCLR, If LVP = 0, MCLR pin is MCLR; If LVP = 1, RE3 pin function is MCLR
+  2186                           ;	Power-up Timer Enable bit
+  2187                           ;	PWRTE = OFF, Power up timer disabled
+  2188                           ;	Low-power BOR enable bit
+  2189                           ;	LPBOREN = OFF, ULPBOR disabled
+  2190                           ;	Brown-out Reset Enable bits
+  2191                           ;	BOREN = SBORDIS, Brown-out Reset enabled , SBOREN bit is ignored
+  2192   300002                     	org	3145730
+  2193   300002  FF                 	db	255
+  2194                           
+  2195                           ;Config register CONFIG2H @ 0x300003
+  2196                           ;	Brown Out Reset Voltage selection bits
+  2197                           ;	BORV = VBOR_2P45, Brown-out Reset Voltage (VBOR) set to 2.45V
+  2198                           ;	ZCD Disable bit
+  2199                           ;	ZCD = OFF, ZCD disabled. ZCD can be enabled by setting the ZCDSEN bit of ZCDCON
+  2200                           ;	PPSLOCK bit One-Way Set Enable bit
+  2201                           ;	PPS1WAY = ON, PPSLOCK bit can be cleared and set only once; PPS registers remain locke
+      +                          d after one clear/set cycle
+  2202                           ;	Stack Full/Underflow Reset Enable bit
+  2203                           ;	STVREN = ON, Stack full/underflow will cause Reset
+  2204                           ;	Debugger Enable bit
+  2205                           ;	DEBUG = OFF, Background debugger disabled
+  2206                           ;	Extended Instruction Set Enable bit
+  2207                           ;	XINST = OFF, Extended Instruction Set and Indexed Addressing Mode disabled
+  2208   300003                     	org	3145731
+  2209   300003  FF                 	db	255
+  2210                           
+  2211                           ;Config register CONFIG3L @ 0x300004
+  2212                           ;	WDT Period Select bits
+  2213                           ;	WDTCPS = WDTCPS_31, Divider ratio 1:65536; software control of WDTPS
+  2214                           ;	WDT operating mode
+  2215                           ;	WDTE = OFF, WDT Disabled
+  2216   300004                     	org	3145732
+  2217   300004  9F                 	db	159
+  2218                           
+  2219                           ;Config register CONFIG3H @ 0x300005
+  2220                           ;	WDT Window Select bits
+  2221                           ;	WDTCWS = WDTCWS_7, window always open (100%); software control; keyed access not requi
+      +                          red
+  2222                           ;	WDT input clock selector
+  2223                           ;	WDTCCS = SC, Software Control
+  2224   300005                     	org	3145733
+  2225   300005  FF                 	db	255
+  2226                           
+  2227                           ;Config register CONFIG4L @ 0x300006
+  2228                           ;	Write Protection Block 0
+  2229                           ;	WRT0 = OFF, Block 0 (000800-001FFFh) not write-protected
+  2230                           ;	Write Protection Block 1
+  2231                           ;	WRT1 = OFF, Block 1 (002000-003FFFh) not write-protected
+  2232                           ;	Write Protection Block 2
+  2233                           ;	WRT2 = OFF, Block 2 (004000-005FFFh) not write-protected
+  2234                           ;	Write Protection Block 3
+  2235                           ;	WRT3 = OFF, Block 3 (006000-007FFFh) not write-protected
+  2236   300006                     	org	3145734
+  2237   300006  FF                 	db	255
+  2238                           
+  2239                           ;Config register CONFIG4H @ 0x300007
+  2240                           ;	Configuration Register Write Protection bit
+  2241                           ;	WRTC = OFF, Configuration registers (300000-30000Bh) not write-protected
+  2242                           ;	Boot Block Write Protection bit
+  2243                           ;	WRTB = OFF, Boot Block (000000-0007FFh) not write-protected
+  2244                           ;	Data EEPROM Write Protection bit
+  2245                           ;	WRTD = OFF, Data EEPROM not write-protected
+  2246                           ;	Scanner Enable bit
+  2247                           ;	SCANE = ON, Scanner module is available for use, SCANMD bit can control the module
+  2248                           ;	Low Voltage Programming Enable bit
+  2249                           ;	LVP = ON, Low voltage programming enabled. MCLR/VPP pin function is MCLR. MCLRE config
+      +                          uration bit is ignored
+  2250   300007                     	org	3145735
+  2251   300007  FF                 	db	255
+  2252                           
+  2253                           ;Config register CONFIG5L @ 0x300008
+  2254                           ;	UserNVM Program Memory Code Protection bit
+  2255                           ;	CP = OFF, UserNVM code protection disabled
+  2256                           ;	DataNVM Memory Code Protection bit
+  2257                           ;	CPD = OFF, DataNVM code protection disabled
+  2258   300008                     	org	3145736
+  2259   300008  FF                 	db	255
+  2260                           
+  2261                           ;Config register CONFIG5H @ 0x300009
+  2262                           ;	unspecified, using default values
+  2263   300009                     	org	3145737
+  2264   300009  FF                 	db	255
+  2265                           
+  2266                           ;Config register CONFIG6L @ 0x30000A
+  2267                           ;	Table Read Protection Block 0
+  2268                           ;	EBTR0 = OFF, Block 0 (000800-001FFFh) not protected from table reads executed in other
+      +                           blocks
+  2269                           ;	Table Read Protection Block 1
+  2270                           ;	EBTR1 = OFF, Block 1 (002000-003FFFh) not protected from table reads executed in other
+      +                           blocks
+  2271                           ;	Table Read Protection Block 2
+  2272                           ;	EBTR2 = OFF, Block 2 (004000-005FFFh) not protected from table reads executed in other
+      +                           blocks
+  2273                           ;	Table Read Protection Block 3
+  2274                           ;	EBTR3 = OFF, Block 3 (006000-007FFFh) not protected from table reads executed in other
+      +                           blocks
+  2275   30000A                     	org	3145738
+  2276   30000A  FF                 	db	255
+  2277                           
+  2278                           ;Config register CONFIG6H @ 0x30000B
+  2279                           ;	Boot Block Table Read Protection bit
+  2280                           ;	EBTRB = OFF, Boot Block (000000-0007FFh) not protected from table reads executed in ot
+      +                          her blocks
+  2281   30000B                     	org	3145739
+  2282   30000B  FF                 	db	255
+  2283                           tosu	equ	0xFFF
+  2284                           tosh	equ	0xFFE
+  2285                           tosl	equ	0xFFD
+  2286                           stkptr	equ	0xFFC
+  2287                           pclatu	equ	0xFFB
+  2288                           pclath	equ	0xFFA
+  2289                           pcl	equ	0xFF9
+  2290                           tblptru	equ	0xFF8
+  2291                           tblptrh	equ	0xFF7
+  2292                           tblptrl	equ	0xFF6
+  2293                           tablat	equ	0xFF5
+  2294                           prodh	equ	0xFF4
+  2295                           prodl	equ	0xFF3
+  2296                           indf0	equ	0xFEF
+  2297                           postinc0	equ	0xFEE
+  2298                           postdec0	equ	0xFED
+  2299                           preinc0	equ	0xFEC
+  2300                           plusw0	equ	0xFEB
+  2301                           fsr0h	equ	0xFEA
+  2302                           fsr0l	equ	0xFE9
+  2303                           wreg	equ	0xFE8
+  2304                           indf1	equ	0xFE7
+  2305                           postinc1	equ	0xFE6
+  2306                           postdec1	equ	0xFE5
+  2307                           preinc1	equ	0xFE4
+  2308                           plusw1	equ	0xFE3
+  2309                           fsr1h	equ	0xFE2
+  2310                           fsr1l	equ	0xFE1
+  2311                           bsr	equ	0xFE0
+  2312                           indf2	equ	0xFDF
+  2313                           postinc2	equ	0xFDE
+  2314                           postdec2	equ	0xFDD
+  2315                           preinc2	equ	0xFDC
+  2316                           plusw2	equ	0xFDB
+  2317                           fsr2h	equ	0xFDA
+  2318                           fsr2l	equ	0xFD9
+  2319                           status	equ	0xFD8
+
+Data Sizes:
+    Strings     0
+    Constant    10
+    Data        0
+    BSS         0
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMRAM           95     17      17
+    BANK0           160      0       0
+    BANK1           256      0       0
+    BANK2           256      0       0
+    BANK3           256      0       0
+    BANK4           256      0       0
+    BANK5           256      0       0
+    BANK6           256      0       0
+    BANK7           256      0       0
+
+Pointer List with Targets:
+
+    decToBcd@bcdPointer	PTR unsigned char  size(1) Largest target is 2
+		 -> display2digitNum@digits(COMRAM[2]), 
+
+
+Critical Paths under _main in COMRAM
+
+    _main->_display2digitNum
+    _display2digitNum->_decToBcd
+    _decToBcd->___awdiv
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _main in BANK4
+
+    None.
+
+Critical Paths under _main in BANK5
+
+    None.
+
+Critical Paths under _main in BANK6
+
+    None.
+
+Critical Paths under _main in BANK7
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 0     0      0     817
+                   _display2digitNum
+                       _setupDisplay
+ ---------------------------------------------------------------------------------
+ (1) _setupDisplay                                         0     0      0       0
+ ---------------------------------------------------------------------------------
+ (1) _display2digitNum                                     4     2      2     817
+                                             13 COMRAM     4     2      2
+                           _decToBcd
+ ---------------------------------------------------------------------------------
+ (2) _decToBcd                                             5     2      3     748
+                                              8 COMRAM     5     2      3
+                            ___awdiv
+                            ___awmod
+ ---------------------------------------------------------------------------------
+ (3) ___awmod                                              6     2      4     298
+                                              0 COMRAM     6     2      4
+ ---------------------------------------------------------------------------------
+ (3) ___awdiv                                              8     4      4     306
+                                              0 COMRAM     8     4      4
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 3
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   _display2digitNum
+     _decToBcd
+       ___awdiv
+       ___awmod
+   _setupDisplay
+
+Address spaces:
+Name               Size   Autos  Total    Usage
+BITCOMRAM           95      0       0      0.0%
+BITBANK0           160      0       0      0.0%
+BITBANK1           256      0       0      0.0%
+BITBANK2           256      0       0      0.0%
+BITBANK3           256      0       0      0.0%
+BITBANK4           256      0       0      0.0%
+BITBANK5           256      0       0      0.0%
+BITBANK6           256      0       0      0.0%
+BITBANK7           256      0       0      0.0%
+BITBIGSFRl         248      0       0      0.0%
+BITBIGSFRh         122      0       0      0.0%
+COMRAM              95     17      17     17.9%
+BANK0              160      0       0      0.0%
+BANK1              256      0       0      0.0%
+BANK2              256      0       0      0.0%
+BANK3              256      0       0      0.0%
+BANK4              256      0       0      0.0%
+BANK5              256      0       0      0.0%
+BANK6              256      0       0      0.0%
+BANK7              256      0       0      0.0%
+BIGRAM            2047      0       0      0.0%
+STACK                0      0       0      0.0%
+DATA                 0      0      17      0.0%
+
+
+Microchip Technology PIC18 Macro Assembler V3.10 build 20250813170317 
+Symbol Table                                                                                   Thu Oct 23 16:00:50 2025
+
+                      l40 0A2A                        l33 09D2                        l29 0A56  
+            ___awdiv@sign 0006                       l410 0978                       l397 08CA  
+                     l931 0A52                       l929 0A50                       l971 081C  
+                     l981 0842                       l973 0824                       l991 0878  
+                     l983 0848                       l975 0828                       l967 080C  
+                     l993 087E                       l985 085A                       l977 0836  
+                     l969 080E                       l995 0894                       l987 0862  
+                     l979 083E                       l997 089C                       l989 086A  
+                     l999 089E                       u200 0878                       u201 0874  
+                     u210 0894                       u211 0890                       u220 08BA  
+                     u300 0996                       u221 08B6                       u301 0992  
+                     u230 08DC                       u231 08D8                       u240 08F6  
+                     u241 08F2                       u170 081C                       u250 0910  
+                     u171 0818                       u251 090C                       u180 0836  
+                     u260 092E                       u181 0832                       u261 092A  
+                     u190 085A                       u270 0944                       u191 0856  
+                     u271 0940                       u280 0968                       u281 0964  
+                     u337 09B6                       u290 0A2A                       u291 0A26  
+                     u347 09CC              ___awmod@sign 0006                       wreg 0FE8  
+                    l1001 08A4                      l1003 08AA                      l1011 08CC  
+                    l1005 08BA                      l1021 08F6                      l1013 08CE  
+                    l1007 08C2                      l1031 092E                      l1023 08FE  
+                    l1015 08DC                      l1041 0968                      l1033 0944  
+                    l1025 0910                      l1017 08E4                      l1043 0970  
+                    l1035 094C                      l1027 0918                      l1019 08E8  
+                    l1051 0A02                      l1037 0952                      l1029 0920  
+                    l1053 0A0E                      l1061 09A6                      l1039 0958  
+                    l1055 0A10                      l1047 09D4                      l1071 09CA  
+                    l1063 09AA                      l1049 09DA                      l1065 09B4  
+                    l1057 097A                      l1067 09BC                      l1059 0996  
+                    l1069 09C0                      l1077 0A2C                      l1079 0A30  
+                    _LATC 0F85                      _LATD 0F86                      _LATE 0F87  
+                    _main 0A2C                      fsr2h 0FDA                      indf2 0FDF  
+                    fsr2l 0FD9                      start 7FFC              ___param_bank 0000  
+                   ?_main 0001           __end_of___awdiv 08CC           __end_of___awmod 097A  
+         ___awdiv@divisor 0003           ___awdiv@counter 0005                     _TRISC 0F8A  
+                   _TRISD 0F8B                     _TRISE 0F8C                     tablat 0FF5  
+                   status 0FD8           __initialization 0A42              __end_of_main 0A42  
+                  ??_main 0012         ?_display2digitNum 000E             __activetblptr 0001  
+      ??_display2digitNum 0010          ___awdiv@dividend 0001          __end_of_decToBcd 0A2C  
+               ??___awdiv 0005                 ??___awmod 0005          ___awdiv@quotient 0007  
+         ___awmod@divisor 0003                    isa$std 0001           ___awmod@counter 0005  
+            __mediumconst 0800                    tblptrh 0FF7                    tblptrl 0FF6  
+                  tblptru 0FF8        __end_of_CHAR_CODES 080B                __accesstop 0060  
+ __end_of__initialization 0A42             ___rparam_used 0001            __pcstackCOMRAM 0001  
+               ?_decToBcd 0009              decToBcd@leng 000C                   __Hparam 0000  
+                 __Lparam 0000                   ___awdiv 080C                   ___awmod 08CC  
+            __psmallconst 0800                   __pcinit 0A42                   __ramtop 0800  
+                 __ptext0 0A2C                   __ptext1 0A50                   __ptext2 097A  
+                 __ptext3 09D4                   __ptext4 08CC                   __ptext5 080C  
+              ??_decToBcd 000C          ___awmod@dividend 0001      end_of_initialization 0A42  
+  display2digitNum@digits 0010             ?_setupDisplay 0001            ??_setupDisplay 0001  
+     start_initialization 0A42          _display2digitNum 097A                  ?___awdiv 0001  
+                ?___awmod 0001       display2digitNum@num 000E               __smallconst 0800  
+             decToBcd@dec 0009      __end_of_setupDisplay 0A58        decToBcd@bcdPointer 000B  
+           decToBcd@digit 000D                _CHAR_CODES 0801                  __Hrparam 0000  
+                __Lrparam 0000              __Lsmallconst 0800                  _decToBcd 09D4  
+                isa$xinst 0000  __end_of_display2digitNum 09D4              _setupDisplay 0A50  

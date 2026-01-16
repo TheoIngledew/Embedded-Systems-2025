@@ -1,0 +1,49 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"3 ../New folder/sevenSeg.c
+[; ;../New folder/sevenSeg.c: 3: unsigned char decToBcd(int dec, unsigned char* bcdPointer) {
+[v _decToBcd `(uc ~T0 @X0 1 ef2`i`*uc ]
+{
+[e :U _decToBcd ]
+[v _dec `i ~T0 @X0 1 r1 ]
+[v _bcdPointer `*uc ~T0 @X0 1 r2 ]
+[f ]
+"5
+[; ;../New folder/sevenSeg.c: 5:     unsigned char leng = 0;
+[v _leng `uc ~T0 @X0 1 a ]
+[e = _leng -> -> 0 `i `uc ]
+"6
+[; ;../New folder/sevenSeg.c: 6:     unsigned char digit;
+[v _digit `uc ~T0 @X0 1 a ]
+"8
+[; ;../New folder/sevenSeg.c: 8:     while(dec > 0) {
+[e $U 2  ]
+[e :U 3 ]
+{
+"10
+[; ;../New folder/sevenSeg.c: 10:         digit = (unsigned char)dec % 10;
+[e = _digit -> % -> -> _dec `uc `i -> 10 `i `uc ]
+"11
+[; ;../New folder/sevenSeg.c: 11:         digit /= 10;
+[e =/ _digit -> 10 `i ]
+"12
+[; ;../New folder/sevenSeg.c: 12:         bcdPointer[leng] = digit;
+[e = *U + _bcdPointer * -> _leng `ux -> -> # *U _bcdPointer `ui `ux _digit ]
+"13
+[; ;../New folder/sevenSeg.c: 13:         leng++;
+[e ++ _leng -> -> 1 `i `uc ]
+"14
+[; ;../New folder/sevenSeg.c: 14:     }
+}
+[e :U 2 ]
+"8
+[; ;../New folder/sevenSeg.c: 8:     while(dec > 0) {
+[e $ > _dec -> 0 `i 3  ]
+[e :U 4 ]
+"16
+[; ;../New folder/sevenSeg.c: 16:     return leng;
+[e ) _leng ]
+[e $UE 1  ]
+"17
+[; ;../New folder/sevenSeg.c: 17: }
+[e :UE 1 ]
+}
